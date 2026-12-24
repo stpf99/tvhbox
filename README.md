@@ -1,4 +1,4 @@
-# tvhbox 0.5.1 dla La Frite (AML-S805X-AC, 512 MB i 1 GB)
+# tvhbox 0.5.2 dla La Frite (AML-S805X-AC, 512 MB i 1 GB)
 
 Klient TVHeadend, który startuje z pendrive'a albo z kości SPI NOR i cały działa z pamięci RAM: telewizja, program TV, nagrania,
 filmy z sieci i pilot w telefonie. Jądro mainline z łatkami LibreELEC 13, obraz przez DRM/KMS, dekodowanie MPEG-2, H.264 i HEVC w układzie,
@@ -7,26 +7,28 @@ menu na bibliotekach EFL rysowane przez Mali-450. Steruje się pilotem na podcze
 **Zanim zaczniesz.** Od 0.3 każda wersja jest sprawdzana u mnie tylko w emulatorach i na komputerze (co dokładnie, jest na końcu), a dopiero u Ciebie na prawdziwej La Frite.
 Dlatego nową wersję wypróbuj najpierw z pendrive'a, a do SPI wgrywaj ją dopiero wtedy, gdy wszystko działa.
 
-## Co nowego w 0.5.1
+## Co nowego w 0.5.2
 
-* **Obraz nie staje po zmianie kanału.** Dekoder HEVC przerywał pracę, gdy zaczął od nieodpowiedniej klatki albo gdy jedna zginęła w odbiorze, i nie wstawał aż do
-  następnej zmiany kanału. Teraz zaczyna od właściwej klatki, brakującą zastępuje najbliższą, a przerwana praca rusza sama, najdalej po około 2 sekundach.
-* **Obraz nie jest przycięty przy HDMI 1280x720.** Małe okno podglądu wyłączało skalowanie i każdy kanał szedł potem 1:1, z obciętymi brzegami, aż do restartu.
-* **Zgody, kod pocztowy i ustawienia portali zostają po restarcie.** Szczegóły i usuwanie: „Portale nadawców”.
-* **Strzałki i OK najpierw dostaje strona nadawcy**, także gdy zajmuje mały kawałek ekranu: kafelki, pasek na dole. Gdy nic z nimi nie zrobi, działa telewizor.
-* **TVP VOD** otwiera się, a filmy MPEG-DASH bez zabezpieczeń grają. Regulamin trzeba najpierw przewinąć strzałką w dół do końca, dopiero wtedy działa OK.
-* **PULS i PULS 2**: „Oglądaj od początku” otwiera się od razu, wcześniej strona była zajęta przez 12 sekund.
-* **Cztery kolorowe przyciski** są zawsze w menu kanału i w menu portalu. Strony rysują też własne przyciski, które wcześniej były puste, np. w radiu Emitel.
-* Strumień HLS zapisany w jednym pliku gra do końca, wcześniej stawał po pierwszym kawałku. Ścieżka „pl” jest rozpoznawana tak samo jak „pol”.
+* **Koniec z brakiem pamięci po włączeniu prądu.** Biblioteka graficzna kompilowała przy pierwszym starcie wszystkie swoje programy dla Mali, a po tym zostawało zajęte około 170 MB.
+  Gdy zabrakło reszty, jądro zamykało portal i samego klienta. Teraz kompilowane są tylko programy, których tvhbox używa, i klient zajmuje około 30 MB (pomiar na
+  komputerze, na serwerze z 232 kanałami). Pierwszy obraz po włączeniu powinien być o około 3 sekundy wcześniej, tyle wychodzi z Twojego dziennika.
+* **TVP VOD: transmisje na żywo i filmy z reklamami ruszają.** Moduł reklam Google działa tylko w ramkach (iframe), których silnik stron nie ma, więc odtwarzacz czekał na
+  niego bez końca. Teraz aplikacja od razu dostaje błąd wczytania modułu i włącza materiał bez reklam.
+* **TVP VOD: przeglądanie bez „out of memory”.** Skryptom strony kończyła się pamięć. Ta sama strona główna zajmuje teraz o jedną trzecią mniej, a limit jest większy.
+  Gdy aplikacji mimo to zabraknie pamięci, tvhbox zamyka ją z komunikatem, a telewizja gra dalej.
+* **Ten sam kanał po ponownym starcie klienta.** Wcześniej wracał ostatni zapisany, czyli oglądany dłużej niż minutę.
+* W dzienniku i w Ustawienia → O systemie jest zajętość pamięci: ile wolne, ile zajmuje program, a ile strona nadawcy.
 * Firmware startowy jest ten sam co w 0.3. **Kto ma 0.3 albo nowszą, podmienia `tvhbox.bin` i `boot.scr` albo używa aktualizacji na stronie www.**
 
-Wcześniej, w 0.5: portale nadawców (HbbTV) z własnym silnikiem stron i kolorowe klawisze. W 0.4: kreator kanałów dla pustego serwera, obrazki na kafelkach, kanały hybrydowe.
+Wcześniej, w 0.5.1: obraz HEVC nie staje po zmianie kanału, obraz bez przycięcia przy 1280x720, zgody i ustawienia portali zostają po restarcie, strzałki i OK na kafelkach nadawcy,
+TVP VOD i filmy MPEG-DASH, cztery kolorowe przyciski w menu.
+W 0.5: portale nadawców (HbbTV) z własnym silnikiem stron i kolorowe klawisze. W 0.4: kreator kanałów dla pustego serwera, obrazki na kafelkach, kanały hybrydowe.
 W 0.3.1: piloty podczerwieni (48 znanych i nauka dowolnego). W 0.3: menu z animacjami, program TV w trzech układach, nagrania, źródła filmów jak w Kodi, pilot w telefonie,
 aktualizacja przez przeglądarkę, start z SPI bez pendrive'a.
 
 ## Zalecana kolejność
 
-1. **Pendrive.** Wgraj obraz `tvhbox-lafrite-0.5.1.img.gz` (Etcher, Raspberry Pi Imager; kasuje zawartość pendrive'a) albo skopiuj pięć plików
+1. **Pendrive.** Wgraj obraz `tvhbox-lafrite-0.5.2.img.gz` (Etcher, Raspberry Pi Imager; kasuje zawartość pendrive'a) albo skopiuj pięć plików
    z folderu `pendrive/` na partycję FAT32. Z wersji 0.2.x wystarczy podmienić i dodać `boot.scr`, `tvhbox.bin`, `tvhbox-fw.bin`
    i `tvhbox-uboot.bin`, a swój `tvhbox.txt` zostawić (z `etap=1`).
 2. **Start z pendrive'a** (`etap=1`). SPI zostaje bez zmian. Sprawdź obraz, dźwięk, menu i sieć.
@@ -192,6 +194,7 @@ Wszystko usuwa Ustawienia → TVHeadend → Portale nadawców → „wyczyść z
 * W TVHeadend musi być włączone „Analizuj informacje HbbTV” (Parse HbbTV info): Konfiguracja → Ogólne → Podstawowe, grupa „Ustawienia różne”.
 * Strony są z internetu, więc nadawca widzi, że kanał jest oglądany, tak samo jak przy telewizorze z HbbTV. Wyłącza to Ustawienia → TVHeadend → Portale nadawców albo `portale=0`.
 * Strona działa w osobnym, zamkniętym procesie: nie ma dostępu do plików, ustawień ani sieci domowej. Gdy się zawiesi, telewizja gra dalej, a tvhbox zamyka stronę.
+* TVP VOD: regulamin trzeba najpierw przewinąć strzałką w dół do końca, dopiero wtedy działa OK. Materiały grają bez reklam, bo moduł reklam wymaga ramek, których tu nie ma.
 * **Nie zadziała** film zaszyfrowany (DRM) ani strona, która wymaga pełnej przeglądarki. Część filmów w TVP VOD i CDA jest zaszyfrowana; tvhbox pisze wtedy, że film jest zabezpieczony.
   Wygląd bywa trochę inny niż w telewizorze.
 * Gdy coś nie działa, na `http://tvhbox.local/` w części HbbTV jest dziennik strony i lista pobranych plików. To najlepiej przysłać.
@@ -308,15 +311,16 @@ Bez CEC wszystko da się obsłużyć pilotem na podczerwień, telefonem albo kla
 
 ## Co sprawdzone, a co nie
 
-**Na prawdziwej La Frite (0.5, według Twojego dziennika):** start z SPI z firmware'em tvhbox, HDMI 1280x720, menu rysowane przez Mali-450, dekodowanie HEVC i H.264 w układzie, dźwięk,
-TVHeadend z 232 kanałami, portale nadawców, filmy z CDA, radio Emitel. Tego, co jest nowe w 0.5.1, na płytce jeszcze nie było.
+**Na prawdziwej La Frite (0.5.1, według Twoich dzienników z 24.12):** start z SPI z firmware'em tvhbox, HDMI 1920x1080 i 1280x720, menu rysowane przez Mali-450, dekodowanie HEVC i H.264
+w układzie, także powrót obrazu po przerwanej pracy dekodera, dźwięk, TVHeadend z 232 kanałami, portale nadawców z zapisem ustawień, kanały TVP z internetu, filmy z CDA, radio Emitel,
+pilot podczerwieni. Tego, co jest nowe w 0.5.2, na płytce jeszcze nie było.
 
 **W emulatorach i na komputerze:**
 
 * obraz HEVC po zmianie kanału: cały klient w QEMU z wirtualnym dekoderem jądra, któremu dodałem te same powody odmowy, jakie ma układ La Frite. 0.5 traciła obraz w 3 z 12 zmian,
   0.5.1 w żadnej z 36. Do tego strumienie, w których co kilka sekund ginie obraz albo pakiet, i dekoder przerywający pracę: obraz za każdym razem wracał (`testy/test_hevc.py`),
 * portale: prawdziwy TVHeadend, udawany multipleks z adresem aplikacji w tablicy AIT i strony testowe: etykieta, kafelki, kolorowe klawisze, okienko z obrazem, filmy MP4, HLS i DASH,
-  pauza, przewijanie, powrót do anteny, zgody po restarcie, zerwana, zawieszona i zjadająca pamięć strona, adresy z sieci domowej (107 sprawdzianów, także z kontrolą błędów pamięci),
+  pauza, przewijanie, powrót do anteny, zgody po restarcie, zerwana, zawieszona i zjadająca pamięć strona, adresy z sieci domowej (109 sprawdzianów, także z kontrolą błędów pamięci),
 * zgody w emulowanym SPI: zapis, odcięcie zasilania, nowy start, usunięcie,
 * pliki prawdziwych aplikacji z zapisów zrobionych w Polsce: etykiety Polsatu, Super Polsatu, TV4, TV6 i Fokus TV, Eska, CDA, radio Emitel, PULS, cały TVP GO i TVP VOD.
   Od etykiety przez portal aż do filmu przechodzi się samym pilotem. Dane, które serwery podają tylko na żywo (treść etykiety TVP, program PULS, adres filmu), były przy tym udawane,
@@ -330,15 +334,19 @@ TVHeadend z 232 kanałami, portale nadawców, filmy z CDA, radio Emitel. Tego, c
   i porównanie całych 16 MB z plikami; start z tego SPI, zapis ustawień i przypomnień, kasowanie licznika startów,
 * skrypt startowy i środowisko firmware'u w U-Boot sandbox: 44 sytuacji, w tym uszkodzony plik, przerwany zapis, zawieszona próba, trzy nieudane starty,
 * aktualizacja, instalacja, próba i przywracanie: 22 sprawdzianów,
-* menu: sterownik Mali (lima) skompilował wszystkie programy graficzne, rysowanie sprawdzone na programowym OpenGL, wymiana klatek na wirtualnym wyświetlaczu jądra,
+* menu: rysowanie sprawdzone na programowym OpenGL, wymiana klatek na wirtualnym wyświetlaczu jądra. Pamięć po pierwszym starcie zmierzona na prawdziwym sterowniku Mali
+  z atrapą jądra: 0.5.1 zajmowała 190 MB, tyle samo co u Ciebie, 0.5.2 zajmuje 23 MB (`testy/test_gl_pamiec.py`),
 * prawdziwy serwer TVHeadend z 21 kanałami i programem na 14 dni, FTP, SFTP, UPnP, M3U (3004 pozycje), Xtream Codes, HTTPS; losowe klawisze pod kontrolą błędów pamięci,
 * CEC na szynie jądra z udawanymi telewizorami dziesięciu rodzajów,
 * pilot podczerwieni: impulsy NEC, RC-5 i RC-6 wysłane przez prawdziwe dekodery jądra w QEMU (także zniekształcone o 12 %, trzymany klawisz, szybkie naciśnięcia)
   i 17 sprawdzianów rozpoznawania i nauki. Kody pochodzą z publicznych zbiorów i nie były sprawdzane na prawdziwych pilotach.
 
-**Nie sprawdzone, bo wymaga Twojej płytki, anteny albo polskiego internetu:** zmiany w sterowniku dekodera (zastępowanie brakującej klatki) i małe okno obrazu na prawdziwym układzie,
-filmy z prawdziwych serwerów TVP VOD i PULS, szybkość dużych stron na La Frite (sam TVP VOD to ponad 3 MB skryptów, więc otwiera się przez kilka sekund),
-połączenia z Wikipedią, TVmaze i TMDB z samej La Frite, CEC z Twoim telewizorem (dziennik pokazuje przewód HDMI bez żyły CEC), odbiornik podczerwieni na płytce.
+* TVP VOD: strona główna wielkości prawdziwej (1,3 MB danych, 16 sekcji po 30 pozycji). 0.5.1 zajmowała na niej 157 MB i dochodziła do limitu, 0.5.2 zajmuje 103 MB.
+  Transmisja z reklamami: cała aplikacja z zapisu i zastępczy moduł reklam, który jak prawdziwy nie odpowiada bez ramek. 0.5.1 czeka bez końca, 0.5.2 gra.
+
+**Nie sprawdzone, bo wymaga Twojej płytki, anteny albo polskiego internetu:** 0.5.2 na płytce (pamięć i czas do pierwszego obrazu po włączeniu), transmisje i filmy z prawdziwych serwerów TVP VOD,
+zmiany w sterowniku dekodera (zastępowanie brakującej klatki) na prawdziwym układzie, szybkość dużych stron na La Frite (TVP VOD to ponad 3 MB skryptów i otwiera się u Ciebie przez 12–14 sekund),
+połączenia z Wikipedią, TVmaze i TMDB z samej La Frite, CEC z Twoim telewizorem (dziennik pokazuje przewód HDMI bez żyły CEC).
 
 ## Budowanie i testy
 
