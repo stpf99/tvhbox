@@ -1,4 +1,4 @@
-# tvhbox 0.5 dla La Frite (AML-S805X-AC, 512 MB i 1 GB)
+# tvhbox 0.5.1 dla La Frite (AML-S805X-AC, 512 MB i 1 GB)
 
 Klient TVHeadend, który startuje z pendrive'a albo z kości SPI NOR i cały działa z pamięci RAM: telewizja, program TV, nagrania,
 filmy z sieci i pilot w telefonie. Jądro mainline z łatkami LibreELEC 13, obraz przez DRM/KMS, dekodowanie MPEG-2, H.264 i HEVC w układzie,
@@ -7,22 +7,26 @@ menu na bibliotekach EFL rysowane przez Mali-450. Steruje się pilotem na podcze
 **Zanim zaczniesz.** Od 0.3 każda wersja jest sprawdzana u mnie tylko w emulatorach i na komputerze (co dokładnie, jest na końcu), a dopiero u Ciebie na prawdziwej La Frite.
 Dlatego nową wersję wypróbuj najpierw z pendrive'a, a do SPI wgrywaj ją dopiero wtedy, gdy wszystko działa.
 
-## Co nowego w 0.5
+## Co nowego w 0.5.1
 
-* **Portale nadawców (HbbTV).** Na kanałach pojawiają się etykiety nadawców, a czerwony przycisk otwiera portal, np. TVP GO. Strony obsługuje mały własny silnik
-  (JavaScript: QuickJS), bo gotowe przeglądarki HbbTV to całe Chromium albo WebKit i nie mieszczą się w SPI.
-* **Kolorowe klawisze** na pilotach podczerwieni, w telefonie, na klawiaturze (F1–F4) i przez CEC. Czerwony nie otwiera już Ustawień.
-* Kanały hybrydowe, dla których tvhbox nie znajdował strumienia, uruchamiają teraz aplikację nadawcy, a ona sama włącza obraz.
-* Na `http://tvhbox.local/` w części HbbTV widać, co robi portal: adres, klawisze, dziennik i pobrane pliki.
-* Poprawka: menu zbierało niezwolnioną pamięć, z czasem nawet ponad 30 MB.
+* **Obraz nie staje po zmianie kanału.** Dekoder HEVC przerywał pracę, gdy zaczął od nieodpowiedniej klatki albo gdy jedna zginęła w odbiorze, i nie wstawał aż do
+  następnej zmiany kanału. Teraz zaczyna od właściwej klatki, brakującą zastępuje najbliższą, a przerwana praca rusza sama, najdalej po około 2 sekundach.
+* **Obraz nie jest przycięty przy HDMI 1280x720.** Małe okno podglądu wyłączało skalowanie i każdy kanał szedł potem 1:1, z obciętymi brzegami, aż do restartu.
+* **Zgody, kod pocztowy i ustawienia portali zostają po restarcie.** Szczegóły i usuwanie: „Portale nadawców”.
+* **Strzałki i OK najpierw dostaje strona nadawcy**, także gdy zajmuje mały kawałek ekranu: kafelki, pasek na dole. Gdy nic z nimi nie zrobi, działa telewizor.
+* **TVP VOD** otwiera się, a filmy MPEG-DASH bez zabezpieczeń grają. Regulamin trzeba najpierw przewinąć strzałką w dół do końca, dopiero wtedy działa OK.
+* **PULS i PULS 2**: „Oglądaj od początku” otwiera się od razu, wcześniej strona była zajęta przez 12 sekund.
+* **Cztery kolorowe przyciski** są zawsze w menu kanału i w menu portalu. Strony rysują też własne przyciski, które wcześniej były puste, np. w radiu Emitel.
+* Strumień HLS zapisany w jednym pliku gra do końca, wcześniej stawał po pierwszym kawałku. Ścieżka „pl” jest rozpoznawana tak samo jak „pol”.
 * Firmware startowy jest ten sam co w 0.3. **Kto ma 0.3 albo nowszą, podmienia `tvhbox.bin` i `boot.scr` albo używa aktualizacji na stronie www.**
 
-Wcześniej, w 0.4: kreator kanałów dla pustego serwera, obrazki na kafelkach, kanały hybrydowe. W 0.3.1: piloty podczerwieni (48 znanych i nauka dowolnego).
-W 0.3: menu z animacjami, program TV w trzech układach, nagrania, źródła filmów jak w Kodi, pilot w telefonie, aktualizacja przez przeglądarkę, start z SPI bez pendrive'a.
+Wcześniej, w 0.5: portale nadawców (HbbTV) z własnym silnikiem stron i kolorowe klawisze. W 0.4: kreator kanałów dla pustego serwera, obrazki na kafelkach, kanały hybrydowe.
+W 0.3.1: piloty podczerwieni (48 znanych i nauka dowolnego). W 0.3: menu z animacjami, program TV w trzech układach, nagrania, źródła filmów jak w Kodi, pilot w telefonie,
+aktualizacja przez przeglądarkę, start z SPI bez pendrive'a.
 
 ## Zalecana kolejność
 
-1. **Pendrive.** Wgraj obraz `tvhbox-lafrite-0.5.img.gz` (Etcher, Raspberry Pi Imager; kasuje zawartość pendrive'a) albo skopiuj pięć plików
+1. **Pendrive.** Wgraj obraz `tvhbox-lafrite-0.5.1.img.gz` (Etcher, Raspberry Pi Imager; kasuje zawartość pendrive'a) albo skopiuj pięć plików
    z folderu `pendrive/` na partycję FAT32. Z wersji 0.2.x wystarczy podmienić i dodać `boot.scr`, `tvhbox.bin`, `tvhbox-fw.bin`
    i `tvhbox-uboot.bin`, a swój `tvhbox.txt` zostawić (z `etap=1`).
 2. **Start z pendrive'a** (`etap=1`). SPI zostaje bez zmian. Sprawdź obraz, dźwięk, menu i sieć.
@@ -170,17 +174,25 @@ swoją etykietę. Kiedy i jak długo ją widać, decyduje nadawca. Gdy stacja cz
 |---|---|
 | czerwony | otwiera portal; w portalu to, co napisała strona (zwykle „zamknij”) |
 | dwa razy prawo, potem OK | to samo na pilocie bez kolorowych klawiszy: menu kanału, „Portal nadawcy” |
-| OK | w portalu wybiera; przy widocznej etykiecie, która na niego czeka (np. Polsat), też otwiera portal |
-| strzałki i cyfry | w otwartym portalu należą do strony; przy samej etykiecie dalej zmieniają kanały |
+| OK | w portalu wybiera; przy etykiecie, która na niego czeka (np. Polsat), otwiera portal |
+| strzałki, OK, wróć | przy etykiecie, kafelkach i pasku najpierw dostaje je strona, a gdy nic z nimi nie zrobi, działa telewizor; w otwartym portalu są strony |
+| cyfry | w otwartym portalu są strony, a poza nim zmieniają kanały |
 | wróć | cofa w portalu; gdy strona nie reaguje, otwiera menu z „Zamknij portal” i kolorowymi przyciskami; stronę, która utknęła na „Trwa wczytywanie”, zamyka |
 | graj, stop, przewijanie | sterują filmem z portalu |
 
-Kolorowe klawisze są też na pilocie w telefonie i na klawiaturze USB (F1–F4). Etykietę, która przeszkadza, chowa „Ukryj etykietę nadawcy” w menu kanału.
+Kolorowe klawisze są też na pilocie w telefonie i na klawiaturze USB (F1–F4), a wszystkie cztery w menu kanału i w menu portalu.
+Etykietę, która przeszkadza, chowa „Ukryj etykietę nadawcy” w menu kanału.
+
+**Zgody i ustawienia.** Zgoda, kod pocztowy czy wybrany język to zwykłe ciasteczka i dane strony. tvhbox trzyma je u siebie, obok źródeł i przypomnień,
+więc nadawca nie musi do tego niczego śledzić. Wszystkie portale z zapisu, na którym sprawdzałem, zajęły razem 6,5 KB, a miejsca jest na 20 KB.
+PULS i Republika tworzą przy pierwszym uruchomieniu klucz (około 2 KB), po którym ich serwer poznaje zgody; bez niego pytałyby za każdym razem.
+Identyfikatorów statystyk (Google Analytics, Gemius) i ciasteczek obcych serwerów tvhbox nie zapisuje.
+Wszystko usuwa Ustawienia → TVHeadend → Portale nadawców → „wyczyść zgody i ustawienia portali” albo przycisk na `http://tvhbox.local/`.
 
 * W TVHeadend musi być włączone „Analizuj informacje HbbTV” (Parse HbbTV info): Konfiguracja → Ogólne → Podstawowe, grupa „Ustawienia różne”.
 * Strony są z internetu, więc nadawca widzi, że kanał jest oglądany, tak samo jak przy telewizorze z HbbTV. Wyłącza to Ustawienia → TVHeadend → Portale nadawców albo `portale=0`.
 * Strona działa w osobnym, zamkniętym procesie: nie ma dostępu do plików, ustawień ani sieci domowej. Gdy się zawiesi, telewizja gra dalej, a tvhbox zamyka stronę.
-* **Nie zadziała** film zaszyfrowany (DRM), film podawany tylko jako DASH, np. w odtwarzaczu CDA, ani strona, która wymaga pełnej przeglądarki.
+* **Nie zadziała** film zaszyfrowany (DRM) ani strona, która wymaga pełnej przeglądarki. Część filmów w TVP VOD i CDA jest zaszyfrowana; tvhbox pisze wtedy, że film jest zabezpieczony.
   Wygląd bywa trochę inny niż w telewizorze.
 * Gdy coś nie działa, na `http://tvhbox.local/` w części HbbTV jest dziennik strony i lista pobranych plików. To najlepiej przysłać.
 
@@ -261,7 +273,7 @@ Hasła do serwerów leżą tam zwykłym tekstem.
 * **Czarny ekran zamiast menu albo menu w paskach**: wpisz w `tvhbox.txt` `gpu=0`. Menu rysuje wtedy procesor. Klient przechodzi na to także sam,
   gdy układ graficzny się zawiesi albo zgłosi błąd.
 * **Nic nie widać od początku**: `komunikaty=1` pokaże napisy jądra. `raport.txt` na pendrivie mówi, czy skrypt startowy w ogóle ruszył.
-* **Zacina się obraz**: Ustawienia → O systemie pokazuje dekoder, pamięć i stan odbioru.
+* **Zacina się obraz**: Ustawienia → O systemie pokazuje dekoder, pamięć i stan odbioru. Gdy obraz stoi dłużej niż parę sekund, przyślij dziennik od razu po tym, przed zmianą kanału.
 * Do wysłania: `http://tvhbox.local/log` (są tam też ostatnie kody pilota podczerwieni), a przy kłopotach z pilotem telewizora `http://tvhbox.local/cec`.
 
 ## Pilot telewizora (CEC)
@@ -289,22 +301,26 @@ Bez CEC wszystko da się obsłużyć pilotem na podczerwień, telefonem albo kla
 | Adres | Zawartość |
 |---|---|
 | 0x000000 | firmware startowy (producenta albo tvhbox), 2 MB |
-| 0x200000 | tvhbox: jądro, sterowniki, klient, menu, silnik stron HbbTV (13,9 z 14,4 mln bajtów) |
-| 0xFC0000 | źródła, przypomnienia, miejsca przerwania filmów (dwie kopie na zmianę) |
+| 0x200000 | tvhbox: jądro, sterowniki, klient, menu, silnik stron HbbTV (14,0 z 14,4 mln bajtów) |
+| 0xFC0000 | źródła, przypomnienia, miejsca przerwania filmów, zgody i ustawienia portali (dwie kopie na zmianę) |
 | 0xFE0000 | ustawienia |
 | 0xFF0000 | polecenie jednorazowego startu i licznik nieudanych startów |
 
 ## Co sprawdzone, a co nie
 
-**Na prawdziwej La Frite (0.2.x):** start z pendrive'a, HDMI, dekodowanie HEVC i H.264 w układzie, dźwięk, DHCP, połączenie z TVHeadend.
+**Na prawdziwej La Frite (0.5, według Twojego dziennika):** start z SPI z firmware'em tvhbox, HDMI 1280x720, menu rysowane przez Mali-450, dekodowanie HEVC i H.264 w układzie, dźwięk,
+TVHeadend z 232 kanałami, portale nadawców, filmy z CDA, radio Emitel. Tego, co jest nowe w 0.5.1, na płytce jeszcze nie było.
 
 **W emulatorach i na komputerze:**
 
-* portale (0.5): prawdziwy TVHeadend, udawany multipleks z adresem aplikacji w tablicy AIT i strony testowe: etykieta, kolorowe klawisze, okienko z obrazem, film MP4 i HLS,
-  pauza, przewijanie, powrót do anteny, zerwana, zawieszona i zjadająca pamięć strona, adresy z sieci domowej (54 sprawdzianów, także z kontrolą błędów pamięci),
-* pliki prawdziwych aplikacji z zapisu zrobionego w Polsce: etykiety Polsatu, Super Polsatu, TV4, TV6 i Fokus TV, Eska, CDA i cały TVP GO. Od etykiety TVP przez portal i stronę programu
-  aż do filmu przechodzi się samym pilotem. Dane, które serwery podają tylko na żywo (treść etykiety TVP, adres filmu), były przy tym udawane,
-* ponad 1300 losowo zepsutych stron i udawany przejęty proces strony, który zalewał tvhbox błędnymi poleceniami: telewizja grała dalej,
+* obraz HEVC po zmianie kanału: cały klient w QEMU z wirtualnym dekoderem jądra, któremu dodałem te same powody odmowy, jakie ma układ La Frite. 0.5 traciła obraz w 3 z 12 zmian,
+  0.5.1 w żadnej z 36. Do tego strumienie, w których co kilka sekund ginie obraz albo pakiet, i dekoder przerywający pracę: obraz za każdym razem wracał (`testy/test_hevc.py`),
+* portale: prawdziwy TVHeadend, udawany multipleks z adresem aplikacji w tablicy AIT i strony testowe: etykieta, kafelki, kolorowe klawisze, okienko z obrazem, filmy MP4, HLS i DASH,
+  pauza, przewijanie, powrót do anteny, zgody po restarcie, zerwana, zawieszona i zjadająca pamięć strona, adresy z sieci domowej (107 sprawdzianów, także z kontrolą błędów pamięci),
+* zgody w emulowanym SPI: zapis, odcięcie zasilania, nowy start, usunięcie,
+* pliki prawdziwych aplikacji z zapisów zrobionych w Polsce: etykiety Polsatu, Super Polsatu, TV4, TV6 i Fokus TV, Eska, CDA, radio Emitel, PULS, cały TVP GO i TVP VOD.
+  Od etykiety przez portal aż do filmu przechodzi się samym pilotem. Dane, które serwery podają tylko na żywo (treść etykiety TVP, program PULS, adres filmu), były przy tym udawane,
+* ponad 1700 losowo zepsutych stron, 60 tysięcy zepsutych opisów filmów DASH i udawany przejęty proces strony, który zalewał tvhbox błędnymi poleceniami: telewizja grała dalej,
 * kreator: prawdziwy TVHeadend bez kanałów i udawany tuner SAT>IP, który nadaje multipleksy z tablicami jak w eterze: DVB-T2 i DVB-T, kablówka z jednej częstotliwości,
   satelita z listy, lista M3U, konto bez uprawnień, przerwanie, ponowne skanowanie, znikający serwer (28 sprawdzianów),
 * kanały hybrydowe: ten sam serwer z programami bez obrazu i udawani nadawcy (13 sprawdzianów). Do tego w zwykłej przeglądarce: prawdziwy serwis TVP podaje adres TVP World
@@ -320,13 +336,14 @@ Bez CEC wszystko da się obsłużyć pilotem na podczerwień, telefonem albo kla
 * pilot podczerwieni: impulsy NEC, RC-5 i RC-6 wysłane przez prawdziwe dekodery jądra w QEMU (także zniekształcone o 12 %, trzymany klawisz, szybkie naciśnięcia)
   i 17 sprawdzianów rozpoznawania i nauki. Kody pochodzą z publicznych zbiorów i nie były sprawdzane na prawdziwych pilotach.
 
-**Nie sprawdzone, bo wymaga Twojej płytki, anteny albo polskiego internetu:** portale z prawdziwych serwerów nadawców i to, jak szybko otwierają się na La Frite,
-połączenia z Wikipedią, TVmaze, TMDB i TVP z samej La Frite, firmware startowy na prawdziwym SPI, menu rysowane przez prawdziwe Mali i jego płynność,
-szybkość zapisu SPI, CEC z Twoim telewizorem, odbiornik podczerwieni na płytce.
+**Nie sprawdzone, bo wymaga Twojej płytki, anteny albo polskiego internetu:** zmiany w sterowniku dekodera (zastępowanie brakującej klatki) i małe okno obrazu na prawdziwym układzie,
+filmy z prawdziwych serwerów TVP VOD i PULS, szybkość dużych stron na La Frite (sam TVP VOD to ponad 3 MB skryptów, więc otwiera się przez kilka sekund),
+połączenia z Wikipedią, TVmaze i TMDB z samej La Frite, CEC z Twoim telewizorem (dziennik pokazuje przewód HDMI bez żyły CEC), odbiornik podczerwieni na płytce.
 
 ## Budowanie i testy
 
 `./zbuduj.sh` w paczce źródeł pobiera przypięte wersje i składa ten sam zestaw (Ubuntu 24.04, ok. 6 GB miejsca). Testy są w `testy/`.
+Własne łatki: `kernel/amvdec-hevc-brak-klatki.patch` (sterownik dekodera) i `tools/ffmpeg-hevc.patch`.
 Firmware startowy to U-Boot ze źródeł Libre Computer spakowany narzędziem i plikami producenta, tak jak oryginalny.
 
 Wygląd menu jest własny, tylko w duchu dekoderów z oprogramowaniem ADB; nie ma w nim ich grafik ani znaków.
