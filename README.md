@@ -1,4 +1,4 @@
-# tvhbox 0.5.2 dla La Frite (AML-S805X-AC, 512 MB i 1 GB)
+# tvhbox 0.5.3 dla La Frite (AML-S805X-AC, 512 MB i 1 GB)
 
 Klient TVHeadend, który startuje z pendrive'a albo z kości SPI NOR i cały działa z pamięci RAM: telewizja, program TV, nagrania,
 filmy z sieci i pilot w telefonie. Jądro mainline z łatkami LibreELEC 13, obraz przez DRM/KMS, dekodowanie MPEG-2, H.264 i HEVC w układzie,
@@ -7,20 +7,21 @@ menu na bibliotekach EFL rysowane przez Mali-450. Steruje się pilotem na podcze
 **Zanim zaczniesz.** Od 0.3 każda wersja jest sprawdzana u mnie tylko w emulatorach i na komputerze (co dokładnie, jest na końcu), a dopiero u Ciebie na prawdziwej La Frite.
 Dlatego nową wersję wypróbuj najpierw z pendrive'a, a do SPI wgrywaj ją dopiero wtedy, gdy wszystko działa.
 
-## Co nowego w 0.5.2
+## Co nowego w 0.5.3
 
-* **Koniec z brakiem pamięci po włączeniu prądu.** Biblioteka graficzna kompilowała przy pierwszym starcie wszystkie swoje programy dla Mali, a po tym zostawało zajęte około 170 MB.
-  Gdy zabrakło reszty, jądro zamykało portal i samego klienta. Teraz kompilowane są tylko programy, których tvhbox używa, i klient zajmuje około 30 MB (pomiar na
-  komputerze, na serwerze z 232 kanałami). Pierwszy obraz po włączeniu powinien być o około 3 sekundy wcześniej, tyle wychodzi z Twojego dziennika.
-* **TVP VOD: transmisje na żywo i filmy z reklamami ruszają.** Moduł reklam Google działa tylko w ramkach (iframe), których silnik stron nie ma, więc odtwarzacz czekał na
-  niego bez końca. Teraz aplikacja od razu dostaje błąd wczytania modułu i włącza materiał bez reklam.
-* **TVP VOD: przeglądanie bez „out of memory”.** Skryptom strony kończyła się pamięć. Ta sama strona główna zajmuje teraz o jedną trzecią mniej, a limit jest większy.
-  Gdy aplikacji mimo to zabraknie pamięci, tvhbox zamyka ją z komunikatem, a telewizja gra dalej.
-* **Ten sam kanał po ponownym starcie klienta.** Wcześniej wracał ostatni zapisany, czyli oglądany dłużej niż minutę.
-* W dzienniku i w Ustawienia → O systemie jest zajętość pamięci: ile wolne, ile zajmuje program, a ile strona nadawcy.
+* **Oglądanie od początku na kanałach TVP.** Strona TVP szuka na telewizorze jednego z trzech odtwarzaczy, a tvhbox nie zgłaszał żadnego, którego umiałaby użyć, więc film nie ruszał.
+  Teraz rusza, a bieżącą audycję można cofnąć do początku, przewijać i zatrzymać (opis niżej, w części o portalach).
+* **Przewijanie transmisji z internetu**, gdy nadawca na to pozwala: MPEG-DASH i HLS, także z dźwiękiem w osobnej ścieżce i szyfrowane kluczem AES-128. Takiego przekazu używa też aplikacja TV Puls.
+* **Okładki z programu TV Emitela.** To te same zdjęcia, które pokazuje kanał EmiTV: 25 kanałów naziemnych, bez klucza i konta. Dotąd kafelki czekały głównie na Wikipedię,
+  a ona odpowiada programom bez podanego kontaktu najwyżej 10 razy na minutę. Dziennik pisze teraz, które źródło nie odpowiada i dlaczego.
+* **Film z zabezpieczeniem DRM: komunikat na ekranie.** Strona zwykle nic wtedy nie pokazuje i wyglądało to jak awaria.
+* **Ustawienia stron nie są już zapisywane co pół minuty.** Liczniki, które strona zmienia bez przerwy, trafiają na pendrive albo do SPI przy okazji innej zmiany, a same raz na pół godziny.
+  Zgody i kod pocztowy są zapisywane od razu, tak jak dotąd.
+* Transmisje z internetu po przerwie w sieci zbierają większy zapas i rzadziej stają. Jedno zerwane połączenie nie zatrzymuje już strony nadawcy, bo tvhbox ponawia zapytanie.
 * Firmware startowy jest ten sam co w 0.3. **Kto ma 0.3 albo nowszą, podmienia `tvhbox.bin` i `boot.scr` albo używa aktualizacji na stronie www.**
 
-Wcześniej, w 0.5.1: obraz HEVC nie staje po zmianie kanału, obraz bez przycięcia przy 1280x720, zgody i ustawienia portali zostają po restarcie, strzałki i OK na kafelkach nadawcy,
+Wcześniej, w 0.5.2: koniec z brakiem pamięci po włączeniu prądu, transmisje i przeglądanie w TVP VOD, zajętość pamięci w dzienniku.
+W 0.5.1: obraz HEVC nie staje po zmianie kanału, obraz bez przycięcia przy 1280x720, zgody i ustawienia portali zostają po restarcie, strzałki i OK na kafelkach nadawcy,
 TVP VOD i filmy MPEG-DASH, cztery kolorowe przyciski w menu.
 W 0.5: portale nadawców (HbbTV) z własnym silnikiem stron i kolorowe klawisze. W 0.4: kreator kanałów dla pustego serwera, obrazki na kafelkach, kanały hybrydowe.
 W 0.3.1: piloty podczerwieni (48 znanych i nauka dowolnego). W 0.3: menu z animacjami, program TV w trzech układach, nagrania, źródła filmów jak w Kodi, pilot w telefonie,
@@ -28,7 +29,7 @@ aktualizacja przez przeglądarkę, start z SPI bez pendrive'a.
 
 ## Zalecana kolejność
 
-1. **Pendrive.** Wgraj obraz `tvhbox-lafrite-0.5.2.img.gz` (Etcher, Raspberry Pi Imager; kasuje zawartość pendrive'a) albo skopiuj pięć plików
+1. **Pendrive.** Wgraj obraz `tvhbox-lafrite-0.5.3.img.gz` (Etcher, Raspberry Pi Imager; kasuje zawartość pendrive'a) albo skopiuj pięć plików
    z folderu `pendrive/` na partycję FAT32. Z wersji 0.2.x wystarczy podmienić i dodać `boot.scr`, `tvhbox.bin`, `tvhbox-fw.bin`
    i `tvhbox-uboot.bin`, a swój `tvhbox.txt` zostawić (z `etap=1`).
 2. **Start z pendrive'a** (`etap=1`). SPI zostaje bez zmian. Sprawdź obraz, dźwięk, menu i sieć.
@@ -157,15 +158,20 @@ i zapomni go po wyłączeniu. Kilka satelitów (DiSEqC, Unicable) trzeba ustawi�
 Dla każdej audycji tvhbox próbuje po kolei:
 
 1. obrazka z programu TV na serwerze,
-2. baz w internecie, po tytule: TMDB (tylko z Twoim kluczem), TVmaze dla seriali, Wikipedia,
-3. kadru z kanału, na którym audycja właśnie leci; wiadomości, sport i programy rozrywkowe zaczynają od tego kroku,
-4. logo stacji.
+2. programu TV Emitela, tego samego, który pokazuje aplikacja HbbTV kanału EmiTV: 25 kanałów naziemnych, tydzień wstecz i tydzień naprzód, zdjęcie przy prawie każdej audycji,
+3. baz w internecie, po tytule: TMDB (tylko z Twoim kluczem), TVmaze dla seriali, Wikipedia,
+4. kadru z kanału, na którym audycja właśnie leci; wiadomości, sport i programy rozrywkowe zaczynają od niego, gdy Emitel nie ma zdjęcia,
+5. logo stacji.
 
-* Najwięcej okładek ma TMDB. Darmowy klucz API dostaje się po założeniu konta na themoviedb.org, a wpisuje w Ustawienia → TVHeadend → Klucz TMDB.
+* Do Emitela nie trzeba klucza ani konta. To dane jego aplikacji, bez obietnicy, że zawsze będą dostępne; gdy przestanie odpowiadać, zostają pozostałe źródła.
+  tvhbox rozpoznaje kanał po nazwie, a audycję po tytule i godzinie. Gdy nie ma pewności, zdjęcia nie bierze.
+* Dla kanałów spoza listy Emitela najwięcej okładek ma TMDB. Darmowy klucz API dostaje się po założeniu konta na themoviedb.org, a wpisuje w Ustawienia → TVHeadend → Klucz TMDB.
+* Wikipedia odpowiada programom bez podanego kontaktu najwyżej 10 razy na minutę, więc obrazki z niej pojawiają się wolno. Z kontaktem
+  (Ustawienia → TVHeadend → Kontakt dla Wikipedii, adres e-mail albo strony) odpowiada 200 razy na minutę. Kontakt trafia tylko tam, w nagłówku zapytań.
 * Baza musi mieć dokładnie ten sam tytuł. Dlatego czasem zostaje samo logo, ale rzadko trafi się obca okładka.
 * Do kadru klient na sekundę lub dwie otwiera kanał w tle, z niskim priorytetem, więc nie zabiera tunera oglądaniu ani nagrywaniu.
   Gdy konto w TVHeadend ma limit jednego połączenia, kadrów nie będzie.
-* Do internetu wychodzą tylko tytuły audycji z ekranu. Wyłącza to Ustawienia → TVHeadend → Obrazki na kafelkach. Obrazki są tylko w pamięci RAM.
+* Do internetu wychodzą tylko tytuły audycji z ekranu, a do Emitela numer kanału i pora. Wyłącza to Ustawienia → TVHeadend → Obrazki na kafelkach. Obrazki są tylko w pamięci RAM.
 
 ## Portale nadawców (HbbTV)
 
@@ -190,6 +196,18 @@ więc nadawca nie musi do tego niczego śledzić. Wszystkie portale z zapisu, na
 PULS i Republika tworzą przy pierwszym uruchomieniu klucz (około 2 KB), po którym ich serwer poznaje zgody; bez niego pytałyby za każdym razem.
 Identyfikatorów statystyk (Google Analytics, Gemius) i ciasteczek obcych serwerów tvhbox nie zapisuje.
 Wszystko usuwa Ustawienia → TVHeadend → Portale nadawców → „wyczyść zgody i ustawienia portali” albo przycisk na `http://tvhbox.local/`.
+
+**Oglądanie od początku (TVP).** Kafelek w portalu TVP (czerwony przycisk) włącza bieżącą audycję przez internet. Potem:
+
+| Klawisz | Co robi |
+|---|---|
+| OK na „OD POCZĄTKU” | początek audycji, która teraz leci |
+| OK na „NA ŻYWO” | powrót do tego, co nadawca nadaje teraz |
+| lewo, prawo na pasku czasu | 10 sekund wstecz i naprzód |
+| OK na pasku czasu, graj | pauza i dalej |
+
+Przyciski chowają się po 5 sekundach, dowolny klawisz je przywraca. Jak daleko można się cofnąć, decyduje TVP: tvhbox pokazuje całe okno, które podaje serwer.
+Obraz idzie wtedy przez internet i jest kilkanaście sekund za anteną.
 
 * W TVHeadend musi być włączone „Analizuj informacje HbbTV” (Parse HbbTV info): Konfiguracja → Ogólne → Podstawowe, grupa „Ustawienia różne”.
 * Strony są z internetu, więc nadawca widzi, że kanał jest oglądany, tak samo jak przy telewizorze z HbbTV. Wyłącza to Ustawienia → TVHeadend → Portale nadawców albo `portale=0`.
@@ -277,6 +295,8 @@ Hasła do serwerów leżą tam zwykłym tekstem.
   gdy układ graficzny się zawiesi albo zgłosi błąd.
 * **Nic nie widać od początku**: `komunikaty=1` pokaże napisy jądra. `raport.txt` na pendrivie mówi, czy skrypt startowy w ogóle ruszył.
 * **Zacina się obraz**: Ustawienia → O systemie pokazuje dekoder, pamięć i stan odbioru. Gdy obraz stoi dłużej niż parę sekund, przyślij dziennik od razu po tym, przed zmianą kanału.
+* **„Volume was not properly unmounted” w dzienniku**: pendrive został kiedyś odłączony w trakcie pracy i ma to zapisane. Nie przeszkadza, a usuwa to na komputerze
+  `sudo fsck.fat -a /dev/sdX1` (sdX1 to partycja pendrive'a).
 * Do wysłania: `http://tvhbox.local/log` (są tam też ostatnie kody pilota podczerwieni), a przy kłopotach z pilotem telewizora `http://tvhbox.local/cec`.
 
 ## Pilot telewizora (CEC)
@@ -311,16 +331,16 @@ Bez CEC wszystko da się obsłużyć pilotem na podczerwień, telefonem albo kla
 
 ## Co sprawdzone, a co nie
 
-**Na prawdziwej La Frite (0.5.1, według Twoich dzienników z 24.12):** start z SPI z firmware'em tvhbox, HDMI 1920x1080 i 1280x720, menu rysowane przez Mali-450, dekodowanie HEVC i H.264
-w układzie, także powrót obrazu po przerwanej pracy dekodera, dźwięk, TVHeadend z 232 kanałami, portale nadawców z zapisem ustawień, kanały TVP z internetu, filmy z CDA, radio Emitel,
-pilot podczerwieni. Tego, co jest nowe w 0.5.2, na płytce jeszcze nie było.
+**Na prawdziwej La Frite (0.5.2, według Twoich dzienników z 24.12):** start z SPI z firmware'em tvhbox, HDMI 1920x1080 i 1280x720, menu rysowane przez Mali-450, dekodowanie HEVC i H.264
+w układzie, także powrót obrazu po przerwanej pracy dekodera, dźwięk, TVHeadend z 232 kanałami, portale nadawców z zapisem ustawień, kanały TVP z internetu, transmisje i filmy bez DRM w TVP VOD, filmy z CDA, radio Emitel,
+pilot podczerwieni. Wolna pamięć przez półtorej godziny stała w miejscu, około 90 MB z 420. Tego, co jest nowe w 0.5.3, na płytce jeszcze nie było.
 
 **W emulatorach i na komputerze:**
 
 * obraz HEVC po zmianie kanału: cały klient w QEMU z wirtualnym dekoderem jądra, któremu dodałem te same powody odmowy, jakie ma układ La Frite. 0.5 traciła obraz w 3 z 12 zmian,
   0.5.1 w żadnej z 36. Do tego strumienie, w których co kilka sekund ginie obraz albo pakiet, i dekoder przerywający pracę: obraz za każdym razem wracał (`testy/test_hevc.py`),
 * portale: prawdziwy TVHeadend, udawany multipleks z adresem aplikacji w tablicy AIT i strony testowe: etykieta, kafelki, kolorowe klawisze, okienko z obrazem, filmy MP4, HLS i DASH,
-  pauza, przewijanie, powrót do anteny, zgody po restarcie, zerwana, zawieszona i zjadająca pamięć strona, adresy z sieci domowej (109 sprawdzianów, także z kontrolą błędów pamięci),
+  pauza, przewijanie, powrót do anteny, zgody po restarcie, zerwana, zawieszona i zjadająca pamięć strona, adresy z sieci domowej (156 sprawdzianów, nowe i najważniejsze także z kontrolą błędów pamięci),
 * zgody w emulowanym SPI: zapis, odcięcie zasilania, nowy start, usunięcie,
 * pliki prawdziwych aplikacji z zapisów zrobionych w Polsce: etykiety Polsatu, Super Polsatu, TV4, TV6 i Fokus TV, Eska, CDA, radio Emitel, PULS, cały TVP GO i TVP VOD.
   Od etykiety przez portal aż do filmu przechodzi się samym pilotem. Dane, które serwery podają tylko na żywo (treść etykiety TVP, program PULS, adres filmu), były przy tym udawane,
@@ -329,7 +349,7 @@ pilot podczerwieni. Tego, co jest nowe w 0.5.2, na płytce jeszcze nie było.
   satelita z listy, lista M3U, konto bez uprawnień, przerwanie, ponowne skanowanie, znikający serwer (28 sprawdzianów),
 * kanały hybrydowe: ten sam serwer z programami bez obrazu i udawani nadawcy (13 sprawdzianów). Do tego w zwykłej przeglądarce: prawdziwy serwis TVP podaje adres TVP World
   i ten strumień gra bez zabezpieczeń. TVP ABC 2 odpowiedziało blokadą dla zagranicy, bo sprawdzałem spoza Polski,
-* obrazki: program TV zebrany z udawanej anteny, bazy odtworzone według odpowiedzi prawdziwych serwisów (15 sprawdzianów),
+* obrazki: program TV zebrany z udawanej anteny, bazy odtworzone według odpowiedzi prawdziwych serwisów (30 sprawdzianów),
 * pełny start w QEMU z pamięcią płytki 512 MB: U-Boot, pendrive USB, skrypt, jądro, klient, etykieta i portal; instalacja z ekranu do emulowanego SPI
   i porównanie całych 16 MB z plikami; start z tego SPI, zapis ustawień i przypomnień, kasowanie licznika startów,
 * skrypt startowy i środowisko firmware'u w U-Boot sandbox: 44 sytuacji, w tym uszkodzony plik, przerwany zapis, zawieszona próba, trzy nieudane starty,
@@ -342,11 +362,14 @@ pilot podczerwieni. Tego, co jest nowe w 0.5.2, na płytce jeszcze nie było.
   i 17 sprawdzianów rozpoznawania i nauki. Kody pochodzą z publicznych zbiorów i nie były sprawdzane na prawdziwych pilotach.
 
 * TVP VOD: strona główna wielkości prawdziwej (1,3 MB danych, 16 sekcji po 30 pozycji). 0.5.1 zajmowała na niej 157 MB i dochodziła do limitu, 0.5.2 zajmuje 103 MB.
-  Transmisja z reklamami: cała aplikacja z zapisu i zastępczy moduł reklam, który jak prawdziwy nie odpowiada bez ramek. 0.5.1 czeka bez końca, 0.5.2 gra.
+  Transmisja z reklamami: cała aplikacja z zapisu i zastępczy moduł reklam, który jak prawdziwy nie odpowiada bez ramek. 0.5.1 czeka bez końca, 0.5.2 gra,
+* oglądanie od początku: strona TVP bez żadnych zmian i udawany nadawca, który nadaje na żywo z oknem przewijania (DASH z osią czasu i z numerami, HLS z listą główną).
+  Sprawdzone: start, cofnięcie na początek, powrót na żywo, skoki, pauza, sześć rodzajów list i koniec nadawania (`testy/nazywo.py`),
+* okładki z programu Emitela: API obejrzane w przeglądarce, a do prób odtworzone z wymyślonymi audycjami; nazwy 25 kanałów porównane z listą z Twojego serwera.
 
-**Nie sprawdzone, bo wymaga Twojej płytki, anteny albo polskiego internetu:** 0.5.2 na płytce (pamięć i czas do pierwszego obrazu po włączeniu), transmisje i filmy z prawdziwych serwerów TVP VOD,
+**Nie sprawdzone, bo wymaga Twojej płytki, anteny albo polskiego internetu:** 0.5.3 na płytce, oglądanie od początku z prawdziwego serwera TVP (adres strumienia działa tylko w Polsce),
 zmiany w sterowniku dekodera (zastępowanie brakującej klatki) na prawdziwym układzie, szybkość dużych stron na La Frite (TVP VOD to ponad 3 MB skryptów i otwiera się u Ciebie przez 12–14 sekund),
-połączenia z Wikipedią, TVmaze i TMDB z samej La Frite, CEC z Twoim telewizorem (dziennik pokazuje przewód HDMI bez żyły CEC).
+połączenia z Emitelem, Wikipedią, TVmaze i TMDB z samej La Frite, CEC z Twoim telewizorem (dziennik pokazuje przewód HDMI bez żyły CEC).
 
 ## Budowanie i testy
 
@@ -356,7 +379,7 @@ Firmware startowy to U-Boot ze źródeł Libre Computer spakowany narzędziem i 
 
 Wygląd menu jest własny, tylko w duchu dekoderów z oprogramowaniem ADB; nie ma w nim ich grafik ani znaków.
 
-Okładki: hasła i obrazki z Wikipedii (teksty CC BY-SA, obrazki na licencjach podanych przy plikach), dane i obrazki TVmaze (tvmaze.com, CC BY-SA),
+Okładki: zdjęcia z programu TV Emitela (należą do ich właścicieli), hasła i obrazki z Wikipedii (teksty CC BY-SA, obrazki na licencjach podanych przy plikach), dane i obrazki TVmaze (tvmaze.com, CC BY-SA),
 TMDB: This product uses the TMDB API but is not endorsed or certified by TMDB. Plakaty należą do ich właścicieli i służą tu tylko do pokazania w domu.
 W paczce nie ma żadnych okładek, adresów strumieni ani plików z aplikacji nadawców.
 
