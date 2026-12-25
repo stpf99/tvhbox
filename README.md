@@ -1,20 +1,21 @@
-# tvhbox 0.10 dla La Frite (AML-S805X-AC, 512 MB i 1 GB)
+# tvhbox 0.11 dla La Frite (AML-S805X-AC, 512 MB i 1 GB)
 
 Klient TVHeadend, który startuje z pendrive'a albo z kości SPI NOR i cały działa z pamięci RAM: telewizja, program TV, nagrania,
-radio, filmy i serwisy z internetu, pilot w telefonie. Serwer TVHeadend nie jest konieczny. Jądro mainline z łatkami LibreELEC 13, obraz przez DRM/KMS, dekodowanie MPEG-2, H.264 i HEVC w układzie,
-menu na bibliotekach EFL rysowane przez Mali-450. Steruje się pilotem na podczerwień (np. od boxa z Androidem), pilotem telewizora, telefonem albo klawiaturą.
+radio, filmy i serwisy z internetu, gry z komputera, pilot w telefonie. Serwer TVHeadend nie jest konieczny. Jądro mainline z łatkami LibreELEC 13, obraz przez DRM/KMS, dekodowanie MPEG-2, H.264 i HEVC w układzie,
+menu na bibliotekach EFL rysowane przez Mali-450. Steruje się pilotem na podczerwień (np. od boxa z Androidem), pilotem telewizora, telefonem, klawiaturą albo padem.
 
 **Zanim zaczniesz.** Od 0.3 każda wersja jest sprawdzana u mnie tylko w emulatorach i na komputerze (co dokładnie, jest na końcu), a dopiero u Ciebie na prawdziwej La Frite.
 Dlatego nową wersję wypróbuj najpierw z pendrive'a, a do SPI wgrywaj ją dopiero wtedy, gdy wszystko działa.
 
-## Co nowego w 0.10
+## Co nowego w 0.11
 
-* **Z iPada i iPhone'a na telewizor (AirPlay).** Muzyka z tytułem, wykonawcą i okładką, a ze starszych urządzeń, takich jak iPad 1, także filmy i zdjęcia. Pilot telewizora steruje odtwarzaniem na iPadzie.
-* **Z Androida i Windows na telewizor (DLNA).** Filmy, muzyka i zdjęcia z telefonu albo komputera.
-* Nic nie trzeba włączać. Na liście urządzeń w telefonie pojawia się „tvhbox”. Wyłącznik: Ustawienia → Sieć → Odbieraj z telefonów i tabletów.
+* **Gry z komputera (Steam).** Gra działa na komputerze, a tvhbox pokazuje ją na telewizorze przez Steam Remote Play: Źródła → Gry z komputera (Steam). Na komputerze nic się nie instaluje.
+* **Pady USB**, na kablu albo z własnym odbiornikiem radiowym. 574 modele tvhbox zna od razu, reszty uczy się z ekranu. Pad steruje też całym menu.
+* W menu otwartym nad filmem widać teraz ramkę wyboru.
 * Firmware startowy jest ten sam co w 0.3. **Kto ma 0.3 albo nowszą, podmienia `tvhbox.bin` i `boot.scr` albo używa aktualizacji na stronie www.** Stary `tvhbox.txt` zostaje.
 
-Wcześniej, w 0.9: wysyłanie radia, filmów i kanałów na głośnik Google, Chromecast i telewizor z Google Cast, dźwięk telewizora na głośniku.
+Wcześniej, w 0.10: odbieranie z iPada i iPhone'a (AirPlay) oraz z Androida i Windows (DLNA).
+W 0.9: wysyłanie radia, filmów i kanałów na głośnik Google, Chromecast i telewizor z Google Cast, dźwięk telewizora na głośniku.
 W 0.8: opieka rodzicielska (tryb dziecka, kłódki, PIN i kod ratunkowy), hasło do strony www.
 W 0.7: polskie serwisy (TVP, Polskie Radio, Open FM, RMF ON, Wolne Lektury, ARTE po polsku, Sejm), pobieranie filmów kilkoma połączeniami, dziewięć stylów wyglądu i edytor własnych.
 W 0.6: praca bez serwera TVHeadend, kraj i język, serwisy z internetu według opisów, podcast albo API z samego adresu, kodowanie napisów według kraju, ostatnio otwierane na stronie Start.
@@ -28,7 +29,7 @@ aktualizacja przez przeglądarkę, start z SPI bez pendrive'a.
 
 ## Zalecana kolejność
 
-1. **Pendrive.** Wgraj obraz `tvhbox-lafrite-0.10.img.gz` (Etcher, Raspberry Pi Imager; kasuje zawartość pendrive'a) albo skopiuj pięć plików
+1. **Pendrive.** Wgraj obraz `tvhbox-lafrite-0.11.img.gz` (Etcher, Raspberry Pi Imager; kasuje zawartość pendrive'a) albo skopiuj pięć plików
    z folderu `pendrive/` na partycję FAT32. Z wersji 0.2.x wystarczy podmienić i dodać `boot.scr`, `tvhbox.bin`, `tvhbox-fw.bin`
    i `tvhbox-uboot.bin`, a swój `tvhbox.txt` zostawić (z `etap=1`).
 2. **Start z pendrive'a** (`etap=1`). SPI zostaje bez zmian. Sprawdź obraz, dźwięk, menu i sieć.
@@ -217,7 +218,7 @@ Całe SPI z kopii przywraca się z konsoli U-Boota:
 | zielony, żółty, niebieski | dla strony nadawcy, a gdy ona ich nie używa: Start, dźwięk, napisy |
 
 Na stronach „wróć” albo „góra” z pierwszego wiersza przechodzi na zakładki, a „wróć” jeszcze raz wraca do telewizji.
-Klawiatura USB działa tak samo (strzałki, Enter, Esc).
+Klawiatura USB działa tak samo (strzałki, Enter, Esc). Na padzie krzyżak to strzałki, dolny przycisk to OK, prawy to „wróć”, a Start otwiera menu.
 Wyłączenie telewizora usypia klienta, a włączenie go budzi.
 
 **Telewizja.** Cztery układy listy, przełączane u góry strony:
@@ -294,6 +295,44 @@ Dobrze wiedzieć:
 * **Czego nie będzie:** kopii ekranu iPhone'a (Apple szyfruje ją zabezpieczeniem FairPlay), filmów kupionych w iTunes i obrazu z aplikacji z DRM.
 * Może wysyłać każdy, kto jest w domowej sieci. W trybie dziecka odbieranie jest wyłączone, a tvhbox znika z listy na telefonach.
 * Nazwa na liście to `nazwa` z `tvhbox.txt`, a gdy jej nie zmieniono: tvhbox.
+
+## Gry z komputera (Steam)
+
+Gra działa na komputerze ze Steamem, a tvhbox odbiera obraz i dźwięk i oddaje komputerowi przyciski pada, klawiaturę i mysz. Potrzebne są: komputer włączony i zalogowany do Steama,
+Remote Play włączone w ustawieniach Steama i ta sama sieć domowa. Komputer najlepiej podłączyć kablem.
+
+1. **Źródła → Gry z komputera (Steam).** Komputery pojawiają się same. Gdy Twojego nie widać, wybierz „Podaj adres” i wpisz jego adres.
+2. **OK na komputerze.** Za pierwszym razem telewizor pokazuje czterocyfrowy kod, a Steam na komputerze okno, w które się go wpisuje.
+3. Na telewizorze otwiera się Big Picture z Twoją biblioteką. Następnym razem wystarczy OK, także na półce „Ostatnio otwierane” na stronie Start.
+
+| Co | Na pilocie | Na padzie | Na klawiaturze |
+|---|---|---|---|
+| Menu tvhbox: wróć do gry, menu Steama, pomiary, rozłącz | Menu | przytrzymaj Select i Start | Ctrl+Shift+Alt+Q |
+| Rozłączenie | Stop | z menu | z menu |
+| Pomiary: klatki, Mbit/s, opóźnienie w tvhbox | Info | z menu | z menu |
+
+* **Opóźnienie** to suma trzech części: komputera (kodowanie obrazu), tvhbox i telewizora. Tę ostatnią zmniejsza tryb gry w telewizorze; włącz go dla gniazda HDMI, w którym jest La Frite.
+* **Gdy gra się zacina:** Ustawienia → Obraz i dźwięk → „Obraz z gier” (mniej klatek albo 720p) i „Strumień z gier”. Złącze sieciowe La Frite ma 100 Mbit/s, więc 30 Mbit/s zostawia spory zapas.
+* **Gry w HEVC** dają ładniejszy obraz przy tym samym strumieniu, jeśli umie je karta graficzna komputera. Gdy obraz nie rusza, wróć do H.264.
+* Obraz do 1080p i 60 klatek, dźwięk stereo. Bez 4K, HDR i mikrofonu. Dźwięk gry idzie zawsze na telewizor, także wtedy, gdy kanały grają na głośniku Google.
+* **W trybie dziecka** gry są zamknięte, dopóki rodzic nie zdejmie z nich kłódki, bo przez Big Picture widać całą bibliotekę i można wyjść na pulpit komputera.
+* Program do gier jest osobnym procesem bez dostępu do plików. Gdy przestanie działać, telewizja gra dalej.
+
+### Pady
+
+| Pad | Jak podłączyć |
+|---|---|
+| Xbox One, Xbox Series | kabel USB |
+| Xbox 360 | kabel USB albo odbiornik USB do padów Xbox 360 |
+| Pady innych firm w trybie XInput | kabel USB albo odbiornik radiowy z pudełka pada |
+| DualShock 3, DualShock 4, DualSense, Switch Pro | kabel USB |
+| Tanie pady USB z przyciskami 1–4 i przejściówki z padów PlayStation | kabel USB |
+
+La Frite nie ma Bluetootha, więc oryginalne pady PlayStation i Switch bezprzewodowo nie zadziałają. **Kupując pad radiowy, szukaj takiego z własnym odbiornikiem 2,4 GHz i trybem XInput**, np. 8BitDo Ultimate 2C Wireless,
+GameSir Nova Lite albo Logitech F710: ich numery są w sterowniku jądra. Odbiornika Microsoft Xbox Wireless jądro nie obsługuje.
+
+Po podłączeniu tvhbox pisze, jaki pad widzi. **Gdy przyciski się mylą:** Ustawienia → Pilot → Pad do gier → Naucz układu przycisków. Ekran prosi po kolei o przyciski, pierwsze osiem jest konieczne, resztę można pominąć klawiszem OK na pilocie.
+Układ jest zapamiętany dla tego modelu także po restarcie. Jeśli pad ma przycisk ANALOG, włącz go przed nauką. Pad po odłączeniu w trakcie gry wraca do niej po ponownym podłączeniu.
 
 ## Wygląd
 
@@ -520,6 +559,8 @@ Hasła do serwerów leżą tam zwykłym tekstem.
   ale lepiej wziąć mniejszy plik tego samego filmu (na liście jest wyżej). W Archiwum Internetu o prędkości decyduje jego serwer, a nie Twoje 100 Mb/s.
 * **Głośnik albo telewizor z Google Cast milczy**: Ustawienia → O systemie → „Inne urządzenia” mówi, na czym stanęło, a szczegóły są w dzienniku w wierszach `cast:` i `przekaz:`. Wyślij mi cały dziennik, bo przesyłanie nie było jeszcze próbowane na prawdziwym urządzeniu.
 * **iPad albo telefon nie widzi tvhbox**: oba muszą być w tej samej sieci, a router musi przepuszczać rozgłaszanie między Wi-Fi a kablem (w ustawieniach routera bywa to „izolacja klientów”, którą trzeba wyłączyć). O systemie → „Odbieranie” pokazuje, czy tvhbox nasłuchuje. W dzienniku szukaj wierszy `airplay:`, `odbior:` i `dlna:`.
+* **Komputera ze Steamem nie ma na liście**: Steam musi być uruchomiony i zalogowany, a Remote Play włączone w jego ustawieniach. Zapora na komputerze musi wpuszczać Steama w sieci domowej (UDP 27036). Pomaga wpisanie adresu komputera. W dzienniku szukaj wierszy `gra:`.
+* **Pad nie działa albo działa źle**: Ustawienia → O systemie → „Pad” mówi, co widzi tvhbox. W dzienniku wiersz `pad:` podaje model i to, skąd wziął się układ. Przyślij go, jeśli model powinien być znany.
 * **Zacina się obraz**: Ustawienia → O systemie pokazuje dekoder, pamięć i stan odbioru. Gdy obraz stoi dłużej niż parę sekund, przyślij dziennik od razu po tym, przed zmianą kanału.
 * **„Volume was not properly unmounted” w dzienniku**: pendrive został kiedyś odłączony w trakcie pracy i ma to zapisane. Nie przeszkadza, a usuwa to na komputerze
   `sudo fsck.fat -a /dev/sdX1` (sdX1 to partycja pendrive'a).
@@ -576,6 +617,9 @@ Wersji od 0.7 na płytce jeszcze nie było.
   zerwane połączenie, głośnik wyłączony z prądu, głośnik zajęty przez kogoś innego, wyszukiwanie w sieci i dodawanie po adresie, tryb dziecka, obie strony w prawdziwej przeglądarce,
 * odbieranie: 115 sprawdzianów (`testy/test_odbior.py`), także z kontrolą błędów pamięci. Udawany iPad (szyfrowany dźwięk ALAC, 8 % gubionych pakietów i pomieszana kolejność, filmy, zdjęcia) oraz prawdziwe biblioteki innych programów:
   pyatv dla AirPlay, async_upnp_client z Home Assistant dla DLNA i zeroconf dla wyszukiwania w sieci. Do tego sterowanie iPadem z pilota, tryb dziecka i 400 zepsutych zapytań,
+* gry: 106 sprawdzianów (`testy/test_gry.py`), także z kontrolą błędów pamięci. Udawany komputer ze Steamem, napisany osobno w Pythonie według tego samego protokołu: wyszukanie, kod PIN, odmowy, obraz H.264 i HEVC, dźwięk, zmiana rozdzielczości, 1 % gubionych pakietów,
+  komputer, który nagle milknie, przerwany proces gier, klawiatura, mysz i kursor, tryb dziecka. Pady udawane zapisem zdarzeń: znany z bazy, Xbox 360, dwa naraz, odłączenie w trakcie gry, nauka całego układu i restart,
+* gra na jądrze ARM w QEMU: obraz przez wirtualny dekoder jądra pokazuje się około 30 ms po przyjściu pakietu. Tani pad USB udawany w samym jądrze przeszedł całą drogę: rozpoznanie, przyciski, wibracje, menu, odłączenie (16 sprawdzianów),
 * style: każdy gotowy i 150 losowych, za każdym razem policzony kontrast tekstu; wybór pilotem, restart, edytor w prawdziwej przeglądarce, rysowanie programowe i przez OpenGL,
 * pierwszy start z SPI w QEMU: puste ustawienia, wybór kraju, odcięcie zasilania i drugi start bez pytań,
 * rozpoznawanie odpowiedzi serwisów: kilkadziesiąt tysięcy losowo zepsutych opisów, odpowiedzi JSON i kanałów RSS bez błędu pamięci (`testy/serwisy_test.c`),
@@ -610,7 +654,7 @@ Wersji od 0.7 na płytce jeszcze nie było.
   Sprawdzone: start, cofnięcie na początek, powrót na żywo, skoki, pauza, sześć rodzajów list i koniec nadawania (`testy/nazywo.py`),
 * okładki z programu Emitela: API obejrzane w przeglądarce, a do prób odtworzone z wymyślonymi audycjami; nazwy 25 kanałów porównane z listą z Twojego serwera.
 
-**Nie sprawdzone, bo wymaga Twojej płytki, anteny albo polskiego internetu:** wersje od 0.7 na płytce; przesyłanie na prawdziwy głośnik Google, Chromecast albo telewizor; odbieranie z prawdziwego iPada, telefonu i Windows; odtwarzanie z serwisu TVP (działa tylko w Polsce, a ja sprawdzam spoza niej),
+**Nie sprawdzone, bo wymaga Twojej płytki, anteny albo polskiego internetu:** wersje od 0.7 na płytce; gra z prawdziwego komputera ze Steamem, jej opóźnienie i płynność na La Frite, prawdziwe pady; przesyłanie na prawdziwy głośnik Google, Chromecast albo telewizor; odbieranie z prawdziwego iPada, telefonu i Windows; odtwarzanie z serwisu TVP (działa tylko w Polsce, a ja sprawdzam spoza niej),
 lista „Wszystkie stacje” w Open FM, Polskie Radio, Wolne Lektury i ARTE po polsku (te strony mnie nie wpuściły, opis powstał z kodu wtyczek Kodi i Enigma2 oraz ze źródeł Wolnych Lektur), prędkość Archiwum Internetu na Twoim łączu, podpowiedź kraju z języka telewizora (CEC), oglądanie od początku z prawdziwego serwera TVP (adres strumienia działa tylko w Polsce),
 zmiany w sterowniku dekodera (zastępowanie brakującej klatki) na prawdziwym układzie, szybkość dużych stron na La Frite (TVP VOD to ponad 3 MB skryptów i otwiera się u Ciebie przez 12–14 sekund),
 połączenia z Emitelem, Wikipedią, TVmaze i TMDB z samej La Frite, CEC z Twoim telewizorem (dziennik pokazuje przewód HDMI bez żyły CEC).
@@ -623,7 +667,7 @@ a `python3 tools/kraje.py de` doda nazwy krajów. Teksty, których jeszcze nie m
 ## Budowanie i testy
 
 `./zbuduj.sh` w paczce źródeł pobiera przypięte wersje i składa ten sam zestaw (Ubuntu 24.04, ok. 6 GB miejsca). Testy są w `testy/`.
-Własne łatki: `kernel/amvdec-hevc-brak-klatki.patch` (sterownik dekodera) i `tools/ffmpeg-hevc.patch`.
+Własne łatki: `kernel/amvdec-hevc-brak-klatki.patch` (sterownik dekodera), `tools/ffmpeg-hevc.patch`, `hb/quickjs-pamiec.patch` i `gry/ihslib.patch` (sprawdzanie danych z sieci, blokady, opóźnienie, ustawienia obrazu).
 Firmware startowy to U-Boot ze źródeł Libre Computer spakowany narzędziem i plikami producenta, tak jak oryginalny.
 
 Wygląd menu jest własny, tylko w duchu dekoderów z oprogramowaniem ADB; nie ma w nim ich grafik ani znaków.
@@ -639,8 +683,11 @@ AirPlay i DLNA: własna implementacja według nieoficjalnego opisu AirPlay, źr�
 
 Google Cast: własna implementacja według dokumentacji Google i źródeł openscreen (Chromium, BSD); kodu z nich tu nie ma. Google Cast, Chromecast i Google Home to znaki Google LLC.
 
+Gry: biblioteka ihslib (LGPL-3.0, autor Mariotaku) z łatką `gry/ihslib.patch`; `./zbuduj.sh` składa program gier od nowa z jej źródeł, także zmienionych przez Ciebie. To nieoficjalny klient, Valve go nie sprawdzało i może kiedyś zmienić protokół. Steam i Steam Remote Play to znaki Valve Corporation.
+Układy padów: SDL_GameControllerDB (zlib).
+
 Kody pilotów: zbiór CoreELEC/remotes (CC0) i mapy klawiszy jądra Linux (GPL-2.0), w osobnym pliku danych.
 
-Pełne teksty licencji są w folderze `licencje/`. W skrócie: jądro, U-Boot, BusyBox GPL-2.0; EFL BSD i LGPL-2.1; Mesa, libdrm MIT; FFmpeg LGPL-3.0+; mbedTLS Apache-2.0; libssh2, tinyalsa BSD;
-FreeType FTL; Lua, stb, QuickJS MIT; nanosvg zlib; libpng, zlib, libjpeg-turbo na własnych licencjach typu BSD; czcionki Inter i Liberation Sans (OFL), DejaVu; mikrokod dekodera (c) Amlogic,
+Pełne teksty licencji są w folderze `licencje/`. W skrócie: jądro, U-Boot, BusyBox GPL-2.0; EFL BSD i LGPL-2.1; Mesa, libdrm MIT; FFmpeg LGPL-3.0+; ihslib LGPL-3.0; mbedTLS Apache-2.0; libssh2, tinyalsa, protobuf-c BSD;
+FreeType FTL; Lua, stb, QuickJS MIT; nanosvg, SDL_GameControllerDB zlib; libpng, zlib, libjpeg-turbo na własnych licencjach typu BSD; czcionki Inter i Liberation Sans (OFL), DejaVu; mikrokod dekodera (c) Amlogic,
 pliki startowe BL2/BL30/BL31 z repozytorium Libre Computer.
