@@ -1,4 +1,4 @@
-# tvhbox 0.11 dla La Frite (AML-S805X-AC, 512 MB i 1 GB)
+# tvhbox 0.11.1 dla La Frite (AML-S805X-AC, 512 MB i 1 GB)
 
 Klient TVHeadend, który startuje z pendrive'a albo z kości SPI NOR i cały działa z pamięci RAM: telewizja, program TV, nagrania,
 radio, filmy i serwisy z internetu, gry z komputera, pilot w telefonie. Serwer TVHeadend nie jest konieczny. Jądro mainline z łatkami LibreELEC 13, obraz przez DRM/KMS, dekodowanie MPEG-2, H.264 i HEVC w układzie,
@@ -6,6 +6,17 @@ menu na bibliotekach EFL rysowane przez Mali-450. Steruje się pilotem na podcze
 
 **Zanim zaczniesz.** Od 0.3 każda wersja jest sprawdzana u mnie tylko w emulatorach i na komputerze (co dokładnie, jest na końcu), a dopiero u Ciebie na prawdziwej La Frite.
 Dlatego nową wersję wypróbuj najpierw z pendrive'a, a do SPI wgrywaj ją dopiero wtedy, gdy wszystko działa.
+
+## Co nowego w 0.11.1
+
+* **Instalacja z pendrive'a przenosi do SPI wszystko:** oprócz ustawień także źródła, PIN i kłódki, style, zgody portali, sparowane komputery i nauczone piloty oraz pady. W 0.11 i starszych dane zostawały na pendrivie, a z SPI wracały dawne.
+  Czego na pendrivie nie ma, zostaje takie, jakie było w SPI. Poprzednia wersja danych zostaje jako druga kopia.
+* Pierwszy start ze świeżego pendrive'a bierze ustawienia, źródła i PIN z SPI, więc nie pyta od nowa o kraj i serwer. SPI tylko czyta, a zmiany zapisuje na pendrivie.
+* Ustawienie zmienione po instalacji zostaje także wtedy, gdy pendrive jest potem wyjęty albo znowu włożony. Wcześniej mogły wrócić te z dnia instalacji.
+* Gdy w SPI jest już firmware startowy tvhbox (od 0.3), instalacja to jedno pytanie, a pierwsze 2 MB nie są zapisywane.
+* Ustawienia na pendrivie zapisują się zawsze. W 0.11 nowy `tvhbox.txt` miał tyle komentarzy, że brakowało w nim miejsca na zmiany i działały one tylko do restartu.
+* Gdy zapora na komputerze blokuje DLNA, tvhbox pisze, który komputer nie wpuszcza, zamiast „Nie widzę serwerów”.
+* Ustawienia → O systemie → „Dane trwałe” pokazuje, ile miejsca zajmują dane.
 
 ## Co nowego w 0.11
 
@@ -29,7 +40,7 @@ aktualizacja przez przeglądarkę, start z SPI bez pendrive'a.
 
 ## Zalecana kolejność
 
-1. **Pendrive.** Wgraj obraz `tvhbox-lafrite-0.11.img.gz` (Etcher, Raspberry Pi Imager; kasuje zawartość pendrive'a) albo skopiuj pięć plików
+1. **Pendrive.** Wgraj obraz `tvhbox-lafrite-0.11.1.img.gz` (Etcher, Raspberry Pi Imager; kasuje zawartość pendrive'a) albo skopiuj pięć plików
    z folderu `pendrive/` na partycję FAT32. Z wersji 0.2.x wystarczy podmienić i dodać `boot.scr`, `tvhbox.bin`, `tvhbox-fw.bin`
    i `tvhbox-uboot.bin`, a swój `tvhbox.txt` zostawić (z `etap=1`).
 2. **Start z pendrive'a** (`etap=1`). SPI zostaje bez zmian. Sprawdź obraz, dźwięk, menu i sieć.
@@ -38,9 +49,10 @@ aktualizacja przez przeglądarkę, start z SPI bez pendrive'a.
    „tvhbox i firmware startowy” → „Zrób próbę”. Oryginalny firmware wczyta nowy z pendrive'a do RAM i odda mu start. W SPI nic się nie zapisuje.
    Gdy tvhbox znów się pokaże i napisze „Próba firmware'u udana”, firmware działa na tej płytce.
    Gdy ekran zostanie czarny dłużej niż minutę, wyłącz i włącz zasilanie: płytka wróci do oryginalnego firmware'u.
-4. **Zapis w SPI** z tego samego miejsca w menu. Najpierw powstaje na pendrivie `kopia-spi.bin` (całe 16 MB, sprawdzone odczytem), potem tvhbox,
-   na końcu firmware startowy. Nie wyłączaj wtedy zasilania. Po wszystkim pendrive można wyjąć.
+4. **Zapis w SPI** z tego samego miejsca w menu. Najpierw powstaje na pendrivie `kopia-spi.bin` (całe 16 MB, sprawdzone odczytem), potem tvhbox razem z ustawieniami i danymi z pendrive'a,
+   na końcu firmware startowy. Wersje pośrednie można pominąć: każdy plik jest kompletny, a podział SPI jest ten sam od 0.3. Nie wyłączaj wtedy zasilania. Po wszystkim pendrive można wyjąć.
    Tylko ten krok może unieruchomić płytkę: gdyby po nim nie wstała, potrzebny będzie komputer z Linuksem i przewód USB A–A (opis niżej).
+   **Gdy firmware tvhbox (od 0.3) już jest w SPI**, menu to rozpoznaje: punkt 3 odpada, zapisywany jest sam tvhbox od 2 MB, a firmware startowy zostaje nietknięty.
 5. **Skopiuj `kopia-spi.bin` na komputer.** Jest w niej firmware, z którym przyszła Twoja płytka.
 
 Można też poprzestać na punkcie 2 i zawsze startować z pendrive'a albo w punkcie 4 wybrać „Sam tvhbox”: wtedy firmware producenta zostaje,
@@ -539,15 +551,16 @@ Wszystko oprócz etapu można zmienić na ekranie i na stronie www. Plik przydaj
                                       adres=192.168.1.60/24
                                       brama=192.168.1.1
                                       dns=192.168.1.1
-    kraj=PL                    puste = zapyta przy pierwszym starcie
+    kraj=PL                    puste = zapyta przy pierwszym starcie (chyba że w SPI są już ustawienia)
     serwer=                    puste = sam poszuka TVHeadend w sieci
     uzytkownik=
     haslo=
 
 `etap=0` próba firmware'u startowego z RAM, `etap=1` start z pendrive'a, `etap=2` kopia SPI i zapis samego tvhbox od 2 MB, `etap=3` start z SPI.
-Pozostałe klucze są opisane w samym pliku. PIN-u i hasła do strony www w nim nie ma: są razem ze źródłami w pamięci stałej.
+Plik, w którym niczego nie wpisano, nie zmienia ustawień zapisanych w SPI. Przy `etap=3` plik poprawiony ręcznie działa raz, a potem wygrywa to, co ustawiono na ekranie.
+Gdy brakuje w nim miejsca (3800 bajtów), tvhbox usuwa komentarze, a ustawienia zostawia. Pozostałe klucze są opisane w samym pliku. PIN-u i hasła do strony www w nim nie ma: są razem ze źródłami w pamięci stałej.
 
-Ustawienia, źródła, własne opisy serwisów, przypomnienia i miejsca przerwania filmów są zapisywane na pendrivie startowym (`etap=1`) albo w SPI (po instalacji).
+Ustawienia, źródła, własne opisy serwisów, przypomnienia i miejsca przerwania filmów są zapisywane na pendrivie startowym (`etap=1`, plik `tvhbox.dat`) albo w SPI (po instalacji). Instalacja przenosi je z pendrive'a do SPI.
 Hasła do serwerów leżą tam zwykłym tekstem.
 
 ## Gdy coś nie działa
@@ -560,6 +573,8 @@ Hasła do serwerów leżą tam zwykłym tekstem.
 * **Głośnik albo telewizor z Google Cast milczy**: Ustawienia → O systemie → „Inne urządzenia” mówi, na czym stanęło, a szczegóły są w dzienniku w wierszach `cast:` i `przekaz:`. Wyślij mi cały dziennik, bo przesyłanie nie było jeszcze próbowane na prawdziwym urządzeniu.
 * **iPad albo telefon nie widzi tvhbox**: oba muszą być w tej samej sieci, a router musi przepuszczać rozgłaszanie między Wi-Fi a kablem (w ustawieniach routera bywa to „izolacja klientów”, którą trzeba wyłączyć). O systemie → „Odbieranie” pokazuje, czy tvhbox nasłuchuje. W dzienniku szukaj wierszy `airplay:`, `odbior:` i `dlna:`.
 * **Komputera ze Steamem nie ma na liście**: Steam musi być uruchomiony i zalogowany, a Remote Play włączone w jego ustawieniach. Zapora na komputerze musi wpuszczać Steama w sieci domowej (UDP 27036). Pomaga wpisanie adresu komputera. W dzienniku szukaj wierszy `gra:`.
+* **Komputer z Linuksem i zaporą (ufw)** blokuje DLNA i Steama. Serwer multimediów GNOME (Rygel) bierze przy każdym starcie losowy port, więc otwarcie samego 1900 nie wystarcza. Na komputerze wpisz `sudo ufw allow from 192.168.1.233 comment 'tvhbox'`
+  z adresem swojego tvhbox (Ustawienia → O systemie) i zarezerwuj ten adres w routerze. Reguła działa od razu, w obie strony: przeglądanie plików z komputera, wysyłanie pliku na tvhbox i gry ze Steama.
 * **Pad nie działa albo działa źle**: Ustawienia → O systemie → „Pad” mówi, co widzi tvhbox. W dzienniku wiersz `pad:` podaje model i to, skąd wziął się układ. Przyślij go, jeśli model powinien być znany.
 * **Zacina się obraz**: Ustawienia → O systemie pokazuje dekoder, pamięć i stan odbioru. Gdy obraz stoi dłużej niż parę sekund, przyślij dziennik od razu po tym, przed zmianą kanału.
 * **„Volume was not properly unmounted” w dzienniku**: pendrive został kiedyś odłączony w trakcie pracy i ma to zapisane. Nie przeszkadza, a usuwa to na komputerze
@@ -592,7 +607,7 @@ Bez CEC wszystko da się obsłużyć pilotem na podczerwień, telefonem albo kla
 |---|---|
 | 0x000000 | firmware startowy (producenta albo tvhbox), 2 MB |
 | 0x200000 | tvhbox: jądro, sterowniki, klient, menu, silnik stron HbbTV (14,2 z 14,4 mln bajtów) |
-| 0xFC0000 | źródła, opisy serwisów, własne style, kłódki i skrót PIN-u, ostatnio otwierane, przypomnienia, miejsca przerwania filmów, zgody i ustawienia portali (dwie kopie na zmianę) |
+| 0xFC0000 | 128 KB danych, do 60 KB na kopię: źródła, opisy serwisów, własne style, kłódki i skrót PIN-u, ostatnio otwierane, przypomnienia, miejsca przerwania filmów, zgody i ustawienia portali (dwie kopie na zmianę) |
 | 0xFE0000 | ustawienia |
 | 0xFF0000 | polecenie jednorazowego startu i licznik nieudanych startów |
 
@@ -640,7 +655,10 @@ Wersji od 0.7 na płytce jeszcze nie było.
 * pełny start w QEMU z pamięcią płytki 512 MB: U-Boot, pendrive USB, skrypt, jądro, klient, etykieta i portal; instalacja z ekranu do emulowanego SPI
   i porównanie całych 16 MB z plikami; start z tego SPI, zapis ustawień i przypomnień, kasowanie licznika startów,
 * skrypt startowy i środowisko firmware'u w U-Boot sandbox: 44 sytuacji, w tym uszkodzony plik, przerwany zapis, zawieszona próba, trzy nieudane starty,
-* aktualizacja, instalacja, próba i przywracanie: 22 sprawdziany,
+* aktualizacja, instalacja, próba i przywracanie: 38 sprawdzianów (`testy/test_akt.py`), w tym przenoszenie danych i ustawień z pendrive'a do SPI, łączenie danych z tym, co tam było, śmieci w partycji danych,
+  świeży pendrive przy ustawieniach w SPI, zmiany po wyjęciu i włożeniu pendrive'a, plik pełen ustawień,
+* przejście prosto z 0.5.1 w emulowanym SPI, na prawdziwych plikach obu wersji: aktualizacja z menu 0.5.1 i instalacja z pendrive'a 0.11.1. Ustawienia i źródła zostały, a pierwsze 2 MB były nietknięte,
+* zapora: prawdziwy ufw i prawdziwy serwer GNOME (Rygel) w osobnej sieci, przed regułą i po niej,
 * menu: rysowanie sprawdzone na programowym OpenGL, wymiana klatek na wirtualnym wyświetlaczu jądra. Pamięć po pierwszym starcie zmierzona na prawdziwym sterowniku Mali
   z atrapą jądra: 0.5.1 zajmowała 190 MB, tyle samo co u Ciebie, 0.5.2 zajmuje 23 MB (`testy/test_gl_pamiec.py`),
 * prawdziwy serwer TVHeadend z 21 kanałami i programem na 14 dni, FTP, SFTP, UPnP, M3U (3004 pozycje), Xtream Codes, HTTPS; losowe klawisze pod kontrolą błędów pamięci,
