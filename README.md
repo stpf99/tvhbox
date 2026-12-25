@@ -1,4 +1,4 @@
-# tvhbox 0.8 dla La Frite (AML-S805X-AC, 512 MB i 1 GB)
+# tvhbox 0.9 dla La Frite (AML-S805X-AC, 512 MB i 1 GB)
 
 Klient TVHeadend, który startuje z pendrive'a albo z kości SPI NOR i cały działa z pamięci RAM: telewizja, program TV, nagrania,
 radio, filmy i serwisy z internetu, pilot w telefonie. Serwer TVHeadend nie jest konieczny. Jądro mainline z łatkami LibreELEC 13, obraz przez DRM/KMS, dekodowanie MPEG-2, H.264 i HEVC w układzie,
@@ -7,14 +7,16 @@ menu na bibliotekach EFL rysowane przez Mali-450. Steruje się pilotem na podcze
 **Zanim zaczniesz.** Od 0.3 każda wersja jest sprawdzana u mnie tylko w emulatorach i na komputerze (co dokładnie, jest na końcu), a dopiero u Ciebie na prawdziwej La Frite.
 Dlatego nową wersję wypróbuj najpierw z pendrive'a, a do SPI wgrywaj ją dopiero wtedy, gdy wszystko działa.
 
-## Co nowego w 0.8
+## Co nowego w 0.9
 
-* **Opieka rodzicielska.** Po ustawieniu PIN-u tvhbox po każdym włączeniu startuje w trybie dziecka: zablokowane kanały, źródła i serwisy znikają ze wszystkich list, Ustawień nie ma, a menu ma osobny, kolorowy wygląd.
-  Kłódki zakłada się na telewizorze albo na stronie www. Na wypadek zapomnienia jest kod ratunkowy.
-* **Hasło do strony www.** Użytkownik nazywa się `admin`. Bez hasła strona działa jak dotąd, a pilot w telefonie nie pyta o nie nigdy.
+* **Głośniki i ekrany w domu (Google Cast).** Radio, podcast, film, nagranie albo kanał telewizji można włączyć na głośniku Google, Chromecaście albo telewizorze z Google Cast, a tvhbox w tym czasie pokazuje co innego.
+  Radio gra w tle także po uśpieniu tvhbox. Ostatnią stację włącza się jednym naciśnięciem ze strony Start albo z telefonu.
+* **Dźwięk telewizora na głośniku Google.** Obraz czeka na głośnik, więc usta i dźwięk zostają razem.
+* Pliki MPG i VOB odtwarzają się z obrazem (wcześniej bywał sam dźwięk).
 * Firmware startowy jest ten sam co w 0.3. **Kto ma 0.3 albo nowszą, podmienia `tvhbox.bin` i `boot.scr` albo używa aktualizacji na stronie www.** Stary `tvhbox.txt` zostaje.
 
-Wcześniej, w 0.7: polskie serwisy (TVP, Polskie Radio, Open FM, RMF ON, Wolne Lektury, ARTE po polsku, Sejm), pobieranie filmów kilkoma połączeniami, dziewięć stylów wyglądu i edytor własnych.
+Wcześniej, w 0.8: opieka rodzicielska (tryb dziecka, kłódki, PIN i kod ratunkowy), hasło do strony www.
+W 0.7: polskie serwisy (TVP, Polskie Radio, Open FM, RMF ON, Wolne Lektury, ARTE po polsku, Sejm), pobieranie filmów kilkoma połączeniami, dziewięć stylów wyglądu i edytor własnych.
 W 0.6: praca bez serwera TVHeadend, kraj i język, serwisy z internetu według opisów, podcast albo API z samego adresu, kodowanie napisów według kraju, ostatnio otwierane na stronie Start.
 W 0.5.3: oglądanie od początku na kanałach TVP, przewijanie transmisji z internetu, okładki z programu TV Emitela, komunikat o filmie z zabezpieczeniem DRM.
 W 0.5.2: koniec z brakiem pamięci po włączeniu prądu, transmisje i przeglądanie w TVP VOD, zajętość pamięci w dzienniku.
@@ -26,7 +28,7 @@ aktualizacja przez przeglądarkę, start z SPI bez pendrive'a.
 
 ## Zalecana kolejność
 
-1. **Pendrive.** Wgraj obraz `tvhbox-lafrite-0.8.img.gz` (Etcher, Raspberry Pi Imager; kasuje zawartość pendrive'a) albo skopiuj pięć plików
+1. **Pendrive.** Wgraj obraz `tvhbox-lafrite-0.9.img.gz` (Etcher, Raspberry Pi Imager; kasuje zawartość pendrive'a) albo skopiuj pięć plików
    z folderu `pendrive/` na partycję FAT32. Z wersji 0.2.x wystarczy podmienić i dodać `boot.scr`, `tvhbox.bin`, `tvhbox-fw.bin`
    i `tvhbox-uboot.bin`, a swój `tvhbox.txt` zostawić (z `etap=1`).
 2. **Start z pendrive'a** (`etap=1`). SPI zostaje bez zmian. Sprawdź obraz, dźwięk, menu i sieć.
@@ -208,7 +210,7 @@ Całe SPI z kopii przywraca się z konsoli U-Boota:
 | góra/dół, P+/P- | następny i poprzedni kanał z ostatnio wybranej listy (jej nazwa jest na pasku kanału) |
 | OK | lista kanałów |
 | lewo | poprzednio oglądany kanał |
-| prawo | pasek z programem, a drugi raz: opis, ścieżka dźwięku, napisy, nagrywanie |
+| prawo | pasek z programem, a drugi raz: opis, ścieżka dźwięku, napisy, nagrywanie, wysłanie na inny ekran lub głośnik |
 | wróć | strona Start |
 | cyfry | numer kanału |
 | czerwony | portal nadawcy (HbbTV) |
@@ -249,6 +251,32 @@ Kanał+ i kanał- chodzą po liście, z której kanał został wybrany, więc po
 
 Listy iptv-org zbierają strumienie dostępne publicznie. Część bywa wyłączona albo działa tylko w swoim kraju; klient pisze wtedy, że kanału nie da się otworzyć.
 SFTP zapamiętuje klucz serwera przy pierwszym połączeniu i odmawia, gdy klucz się zmieni. Film zapamiętuje miejsce przerwania.
+
+## Głośniki i ekrany w domu (Google Cast)
+
+Głośniki Google i Nest, Chromecast, telewizory z Android TV i Google TV oraz inne urządzenia z Google Cast pojawiają się same, gdy są włączone i w tej samej sieci.
+
+| Co zrobić | Na telewizorze | W telefonie |
+|---|---|---|
+| Włączyć radio, podcast, film lub kanał internetowy na innym urządzeniu | Zaznacz pozycję, strzałka w prawo → Graj na… | Kanały → Radio albo Źródła → ikona przy stacji |
+| Wysłać kanał telewizji | Podczas oglądania dwa razy strzałka w prawo → Graj na innym ekranie lub głośniku; albo Program → OK na audycji → Graj na… | Okno audycji → Graj na…, albo ikona u góry → Wyślij tu to, co na telewizorze |
+| Przenieść film w trakcie | Podczas filmu strzałka w dół → Graj na innym ekranie lub głośniku. Tam zacznie się od tego samego miejsca, a tu ucichnie | Ikona u góry → Wyślij tu to, co na telewizorze |
+| Wysłać nagranie z TVHeadend | Nagrania → OK → Graj na… | Nagrania → Graj na… |
+| Pauza, głośność, zatrzymanie, ostatnia stacja | Strona Start → półka „Głośniki i ekrany w domu” | Ikona u góry (świeci, gdy coś gra) |
+| Dźwięk telewizora na głośniku | Podczas oglądania dwa razy strzałka w prawo → Gdzie ma grać dźwięk; albo Ustawienia → Obraz i dźwięk → Wyjście dźwięku | Ikona u góry → Przenieś tu dźwięk telewizora |
+
+Dobrze wiedzieć:
+
+* **Radio i zwykłe pliki** (MP3, AAC, MP4, WebM) urządzenie pobiera wprost od nadawcy, a tvhbox tylko nim steruje. Reszta przechodzi przez tvhbox: kanały z anteny, transmisje HLS, MKV, pliki z pendrive'a i z domowych serwerów.
+  Obraz nie jest wtedy kodowany od nowa, dźwięk zamienia się na AAC stereo.
+* **Czego nie da się wysłać:** kanałów z obrazem MPEG-2, starych filmów DivX i WMV oraz treści z zabezpieczeniem DRM. Kanały HEVC (polska DVB-T2) wymagają urządzenia, które umie HEVC: telewizory 4K i Chromecast z Google TV umieją, Chromecast do 3. generacji nie.
+  Na sam głośnik idzie dźwięk każdego kanału.
+* **Dźwięk telewizora na głośniku** gra z opóźnieniem około pół sekundy i o tyle samo czeka obraz. Gdy mimo to się rozjeżdża, popraw „Głośnik względem obrazu”. Klawisze głośności sterują wtedy głośnikiem.
+  Do gier i portali HbbTV lepiej zostawić dźwięk w telewizorze.
+* **Kanał na drugim ekranie** to osobne połączenie z TVHeadend, więc zajmuje tuner jak każdy dodatkowy telewizor. Zwalnia się dwie minuty po tym, jak drugie urządzenie przestanie pobierać.
+* **Urządzenia nie widać:** niektóre routery nie przepuszczają rozgłaszania między Wi-Fi a kablem. Wtedy wpisz jego adres: „Dodaj po adresie IP” na telewizorze albo na stronie www. Adres jest w aplikacji Google Home, w ustawieniach urządzenia.
+* **W trybie dziecka** nie ma wysyłania z telewizora, a z telefonu idą tylko odblokowane kanały.
+* **W drugą stronę**, z telefonu na tvhbox, Google Cast się nie uda: odbiornik musi mieć certyfikat Google. Odbieranie z iPada (AirPlay) oraz z Androida i Windows (DLNA) jest w przygotowaniu.
 
 ## Wygląd
 
@@ -426,7 +454,7 @@ Naukę można zacząć pilotem w telefonie, pilotem telewizora albo klawiaturą.
 ## Pilot w telefonie
 
 `http://tvhbox.local/remote` albo `http://<adres>/remote`. Kod QR jest w Ustawienia → Pilot → Pilot w telefonie. Telefon musi być w tej samej sieci.
-Oprócz klawiszy są tam kanały z ikonami w tych samych czterech układach, serwisy z internetu i zapisane źródła (otwierają się na telewizorze), program, nagrania, głośność, wyszukiwanie i przewijanie filmu.
+Oprócz klawiszy są tam kanały z ikonami w tych samych czterech układach, serwisy z internetu i zapisane źródła (otwierają się na telewizorze), program, nagrania, głośniki i ekrany w domu, głośność, wyszukiwanie i przewijanie filmu.
 Bez serwera TVHeadend zostają pilot, kanały z list i serwisy.
 
 Skrót na ekranie głównym:
@@ -473,6 +501,7 @@ Hasła do serwerów leżą tam zwykłym tekstem.
 * **Nic nie widać od początku**: `komunikaty=1` pokaże napisy jądra. `raport.txt` na pendrivie mówi, czy skrypt startowy w ogóle ruszył.
 * **Film z internetu staje**: Ustawienia → O systemie → „Film z internetu” pokazuje liczbę połączeń, ich łączną prędkość i to, ile film potrzebuje. Gdy prędkość jest mniejsza, tvhbox zbiera większy zapas,
   ale lepiej wziąć mniejszy plik tego samego filmu (na liście jest wyżej). W Archiwum Internetu o prędkości decyduje jego serwer, a nie Twoje 100 Mb/s.
+* **Głośnik albo telewizor z Google Cast milczy**: Ustawienia → O systemie → „Inne urządzenia” mówi, na czym stanęło, a szczegóły są w dzienniku w wierszach `cast:` i `przekaz:`. Wyślij mi cały dziennik, bo 0.9 nie była jeszcze próbowana na prawdziwym urządzeniu.
 * **Zacina się obraz**: Ustawienia → O systemie pokazuje dekoder, pamięć i stan odbioru. Gdy obraz stoi dłużej niż parę sekund, przyślij dziennik od razu po tym, przed zmianą kanału.
 * **„Volume was not properly unmounted” w dzienniku**: pendrive został kiedyś odłączony w trakcie pracy i ma to zapisane. Nie przeszkadza, a usuwa to na komputerze
   `sudo fsck.fat -a /dev/sdX1` (sdX1 to partycja pendrive'a).
@@ -503,7 +532,7 @@ Bez CEC wszystko da się obsłużyć pilotem na podczerwień, telefonem albo kla
 | Adres | Zawartość |
 |---|---|
 | 0x000000 | firmware startowy (producenta albo tvhbox), 2 MB |
-| 0x200000 | tvhbox: jądro, sterowniki, klient, menu, silnik stron HbbTV (14,0 z 14,4 mln bajtów) |
+| 0x200000 | tvhbox: jądro, sterowniki, klient, menu, silnik stron HbbTV (14,2 z 14,4 mln bajtów) |
 | 0xFC0000 | źródła, opisy serwisów, własne style, kłódki i skrót PIN-u, ostatnio otwierane, przypomnienia, miejsca przerwania filmów, zgody i ustawienia portali (dwie kopie na zmianę) |
 | 0xFE0000 | ustawienia |
 | 0xFF0000 | polecenie jednorazowego startu i licznik nieudanych startów |
@@ -513,7 +542,7 @@ Bez CEC wszystko da się obsłużyć pilotem na podczerwień, telefonem albo kla
 **Na prawdziwej La Frite (według Twoich dzienników):** start z SPI z firmware'em tvhbox, HDMI 1920x1080 i 1280x720, menu rysowane przez Mali-450, dekodowanie HEVC i H.264
 w układzie, także powrót obrazu po przerwanej pracy dekodera, dźwięk, TVHeadend z 232 kanałami, portale nadawców z zapisem ustawień, kanały TVP z internetu, transmisje i filmy bez DRM w TVP VOD, filmy z CDA, radio Emitel,
 pilot podczerwieni. Wolna pamięć przez półtorej godziny stała w miejscu, około 90 MB z 420. 0.6 (dziennik z 25.12): radio i serwisy z internetu, TVP VOD na żywo i CDA bez anteny. TVP GO nie podawało już adresów, a filmy z Archiwum stawały; obu rzeczy dotyczy 0.7.
-0.7 i 0.8 na płytce jeszcze nie było.
+0.7, 0.8 i 0.9 na płytce jeszcze nie było.
 
 **W emulatorach i na komputerze:**
 
@@ -524,6 +553,9 @@ pilot podczerwieni. Wolna pamięć przez półtorej godziny stała w miejscu, ok
 * filmy z daleka: udawany serwer, który daje jednemu połączeniu 330 albo 700 kB/s, wpuszcza tylko jedno albo dwa i zrywa co czwartą odpowiedź. Film 5 Mb/s przy 330 kB/s na połączenie otwiera się w 2 sekundy i gra bez przerw,
 * opieka rodzicielska i hasło: 134 sprawdziany (`testy/test_opieka.py`), także z kontrolą błędów pamięci. Prawdziwy TVHeadend z 14 kanałami: każda droga do zablokowanego kanału (lista, numer, P+ i P-, program, szukanie, telefon,
   nagrania, kłódka na grupie, zmiana w trakcie oglądania), serwisy i foldery, zgadywanie PIN-u i hasła, restart w czasie przerwy, kod ratunkowy, pendrive z plikiem, wszystkie strony i polecenia www bez logowania, a całość także w prawdziwej przeglądarce,
+* przesyłanie: 195 sprawdzianów (`testy/test_cast.py`), także z kontrolą błędów pamięci. Udawany głośnik i udawany telewizor Google Cast rozmawiają tym samym protokołem (według dokumentacji Google i źródeł openscreen), a odebrany obraz i dźwięk rozkodowuje FFmpeg:
+  radio wprost i przez tvhbox, MP4, MKV, HLS, kanały HEVC z E-AC-3 i H.264 z przeplotem z prawdziwego TVHeadend, nagranie, przewijanie, przeniesienie filmu, dźwięk telewizora (różnica względem obrazu 2–6 ms), 5 % gubionych pakietów,
+  zerwane połączenie, głośnik wyłączony z prądu, głośnik zajęty przez kogoś innego, wyszukiwanie w sieci i dodawanie po adresie, tryb dziecka, obie strony w prawdziwej przeglądarce,
 * style: każdy gotowy i 150 losowych, za każdym razem policzony kontrast tekstu; wybór pilotem, restart, edytor w prawdziwej przeglądarce, rysowanie programowe i przez OpenGL,
 * pierwszy start z SPI w QEMU: puste ustawienia, wybór kraju, odcięcie zasilania i drugi start bez pytań,
 * rozpoznawanie odpowiedzi serwisów: kilkadziesiąt tysięcy losowo zepsutych opisów, odpowiedzi JSON i kanałów RSS bez błędu pamięci (`testy/serwisy_test.c`),
@@ -558,7 +590,7 @@ pilot podczerwieni. Wolna pamięć przez półtorej godziny stała w miejscu, ok
   Sprawdzone: start, cofnięcie na początek, powrót na żywo, skoki, pauza, sześć rodzajów list i koniec nadawania (`testy/nazywo.py`),
 * okładki z programu Emitela: API obejrzane w przeglądarce, a do prób odtworzone z wymyślonymi audycjami; nazwy 25 kanałów porównane z listą z Twojego serwera.
 
-**Nie sprawdzone, bo wymaga Twojej płytki, anteny albo polskiego internetu:** 0.7 i 0.8 na płytce; odtwarzanie z serwisu TVP (działa tylko w Polsce, a ja sprawdzam spoza niej),
+**Nie sprawdzone, bo wymaga Twojej płytki, anteny albo polskiego internetu:** 0.7, 0.8 i 0.9 na płytce; przesyłanie na prawdziwy głośnik Google, Chromecast albo telewizor; odtwarzanie z serwisu TVP (działa tylko w Polsce, a ja sprawdzam spoza niej),
 lista „Wszystkie stacje” w Open FM, Polskie Radio, Wolne Lektury i ARTE po polsku (te strony mnie nie wpuściły, opis powstał z kodu wtyczek Kodi i Enigma2 oraz ze źródeł Wolnych Lektur), prędkość Archiwum Internetu na Twoim łączu, podpowiedź kraju z języka telewizora (CEC), oglądanie od początku z prawdziwego serwera TVP (adres strumienia działa tylko w Polsce),
 zmiany w sterowniku dekodera (zastępowanie brakującej klatki) na prawdziwym układzie, szybkość dużych stron na La Frite (TVP VOD to ponad 3 MB skryptów i otwiera się u Ciebie przez 12–14 sekund),
 połączenia z Emitelem, Wikipedią, TVmaze i TMDB z samej La Frite, CEC z Twoim telewizorem (dziennik pokazuje przewód HDMI bez żyły CEC).
@@ -582,6 +614,8 @@ Opisy polskich serwisów powstały po przejrzeniu publicznych wtyczek Kodi i Eni
 W paczce nie ma żadnych okładek, adresów strumieni ani plików z aplikacji nadawców; opisy serwisów mają tylko adresy ich publicznych API i stron startowych.
 
 Kraje, języki i strefy czasowe: Unicode CLDR (Unicode License) i baza stref IANA (domena publiczna).
+
+Google Cast: własna implementacja według dokumentacji Google i źródeł openscreen (Chromium, BSD); kodu z nich tu nie ma. Google Cast, Chromecast i Google Home to znaki Google LLC.
 
 Kody pilotów: zbiór CoreELEC/remotes (CC0) i mapy klawiszy jądra Linux (GPL-2.0), w osobnym pliku danych.
 
