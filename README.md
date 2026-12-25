@@ -1,4 +1,4 @@
-# tvhbox 0.6 dla La Frite (AML-S805X-AC, 512 MB i 1 GB)
+# tvhbox 0.7 dla La Frite (AML-S805X-AC, 512 MB i 1 GB)
 
 Klient TVHeadend, który startuje z pendrive'a albo z kości SPI NOR i cały działa z pamięci RAM: telewizja, program TV, nagrania,
 radio, filmy i serwisy z internetu, pilot w telefonie. Serwer TVHeadend nie jest konieczny. Jądro mainline z łatkami LibreELEC 13, obraz przez DRM/KMS, dekodowanie MPEG-2, H.264 i HEVC w układzie,
@@ -7,22 +7,20 @@ menu na bibliotekach EFL rysowane przez Mali-450. Steruje się pilotem na podcze
 **Zanim zaczniesz.** Od 0.3 każda wersja jest sprawdzana u mnie tylko w emulatorach i na komputerze (co dokładnie, jest na końcu), a dopiero u Ciebie na prawdziwej La Frite.
 Dlatego nową wersję wypróbuj najpierw z pendrive'a, a do SPI wgrywaj ją dopiero wtedy, gdy wszystko działa.
 
-## Co nowego w 0.6
+## Co nowego w 0.7
 
-* **Bez serwera TVHeadend też działa.** Plansza „czekam na serwer” ma trzy przyciski: Pomiń (serwer jest dalej szukany w tle), Nie mam serwera (na stałe) i Ustawienia.
-  Zostają serwisy z internetu, listy M3U i Xtream Codes, pliki oraz portale.
-* **Kraj i język.** Pierwszy ekran jest po angielsku i pyta o kraj. Polska ustawia od razu polskie menu, strefę czasową, serwer czasu, kodowanie napisów i język dźwięku, a każdą z tych rzeczy można zmienić osobno.
-  To samo jest w Ustawienia → Kraj i język i na stronie www. Języki menu są na razie dwa: polski i angielski.
-* **Serwisy z internetu**: radio, telewizja z list iptv-org, portale HbbTV bez anteny, podcasty, Archiwum Internetu, Arte, ARD i ZDF, PeerTube, hearthis.at. Każdy to kilka lub kilkanaście wierszy opisu,
-  a nie osobny program. Własne opisy tvhbox pobiera z podanego adresu, więc nowy serwis nie wymaga nowego firmware'u.
-* **Sam adres wystarczy**, gdy serwis oddaje listę nagrań jednym zapytaniem: podcast RSS albo odpowiedź API w JSON. Tytuły, obrazki i adresy nagrań tvhbox rozpoznaje wtedy sam (Dodaj źródło → Podcast albo API).
-* Napisy bez podanego kodowania: tvhbox rozpoznaje UTF-8, a w pozostałych wybiera kodowanie według kraju (13 do wyboru, także cyrylica, grecki i turecki).
-* Ostatnio otwierane rzeczy z internetu i z plików mają półkę na stronie Start, a radio gra dalej, gdy przeglądasz menu.
-* P+ i P- przewijają długie listy na stronie Źródła.
-* Firmware startowy jest ten sam co w 0.3. **Kto ma 0.3 albo nowszą, podmienia `tvhbox.bin` i `boot.scr` albo używa aktualizacji na stronie www.** Stary `tvhbox.txt` zostaje:
-  menu będzie dalej polskie i bez pytań. Nowe ekrany zobaczysz w Ustawienia → Start i aktualizacja → Ekrany pierwszego uruchomienia.
+* **Polskie serwisy** w Źródła → Serwisy z internetu: TVP (kanały na żywo, powtórki, filmy, seriale, sport, odnowione archiwa), Polskie Radio, Open FM, RMF ON, Wolne Lektury, ARTE po polsku i Sejm.
+  W „Telewizja internetowa” jest lista polskich kanałów, które nie wymagają logowania. Co z tego sprawdziłem, a co może potwierdzić dopiero Twoje polskie łącze, jest na końcu.
+* **TVP GO zniknęło z listy.** TVP zapowiedziała jego zamknięcie i przeniesienie do TVP VOD. U Ciebie strona jeszcze się otwierała, ale nie podała adresu żadnego kanału ani filmu. Zastępuje go serwis TVP.
+* **Filmy z internetu** (Archiwum Internetu i inne pliki z daleka): tvhbox pobiera jeden film kilkoma połączeniami naraz i zbiera zapas w pamięci. Gdy łącze nie nadąża, zbiera większy zapas zamiast stawać co kilka sekund.
+  Poprawiony jest też nasz błąd: po każdej takiej przerwie klient niepotrzebnie otwierał dekoder od nowa.
+* **Wygląd.** Dziewięć gotowych stylów na telewizorze, a w przeglądarce edytor własnych. Dotychczasowy biały jest dalej domyślny.
+* Opisy serwisów umieją więcej: łączenie dwóch list, filtry, sortowanie, rozpoznawanie blokady kraju i DRM, własne nagłówki (niżej).
+* W dzienniku widać, czego serwer nadawcy odmówił portalowi HbbTV.
+* Firmware startowy jest ten sam co w 0.3. **Kto ma 0.3 albo nowszą, podmienia `tvhbox.bin` i `boot.scr` albo używa aktualizacji na stronie www.** Stary `tvhbox.txt` zostaje.
 
-Wcześniej, w 0.5.3: oglądanie od początku na kanałach TVP, przewijanie transmisji z internetu, okładki z programu TV Emitela, komunikat o filmie z zabezpieczeniem DRM.
+Wcześniej, w 0.6: praca bez serwera TVHeadend, kraj i język, serwisy z internetu według opisów, podcast albo API z samego adresu, kodowanie napisów według kraju, ostatnio otwierane na stronie Start.
+W 0.5.3: oglądanie od początku na kanałach TVP, przewijanie transmisji z internetu, okładki z programu TV Emitela, komunikat o filmie z zabezpieczeniem DRM.
 W 0.5.2: koniec z brakiem pamięci po włączeniu prądu, transmisje i przeglądanie w TVP VOD, zajętość pamięci w dzienniku.
 W 0.5.1: obraz HEVC nie staje po zmianie kanału, obraz bez przycięcia przy 1280x720, zgody i ustawienia portali zostają po restarcie, strzałki i OK na kafelkach nadawcy,
 TVP VOD i filmy MPEG-DASH, cztery kolorowe przyciski w menu.
@@ -32,7 +30,7 @@ aktualizacja przez przeglądarkę, start z SPI bez pendrive'a.
 
 ## Zalecana kolejność
 
-1. **Pendrive.** Wgraj obraz `tvhbox-lafrite-0.6.img.gz` (Etcher, Raspberry Pi Imager; kasuje zawartość pendrive'a) albo skopiuj pięć plików
+1. **Pendrive.** Wgraj obraz `tvhbox-lafrite-0.7.img.gz` (Etcher, Raspberry Pi Imager; kasuje zawartość pendrive'a) albo skopiuj pięć plików
    z folderu `pendrive/` na partycję FAT32. Z wersji 0.2.x wystarczy podmienić i dodać `boot.scr`, `tvhbox.bin`, `tvhbox-fw.bin`
    i `tvhbox-uboot.bin`, a swój `tvhbox.txt` zostawić (z `etap=1`).
 2. **Start z pendrive'a** (`etap=1`). SPI zostaje bez zmian. Sprawdź obraz, dźwięk, menu i sieć.
@@ -84,12 +82,27 @@ Zakładki Program, Filmy, Seriale i Nagrania pochodzą z serwera, więc bez nieg
 |---|---|
 | Radio internetowe | radio-browser.info: popularne w kraju, gatunki, kraje, wyszukiwanie; na ekranie jest tytuł utworu, jeśli stacja go nadaje |
 | Telewizja internetowa | listy iptv-org: Twój kraj, filmy, wiadomości, sport, muzyka i inne |
-| Portale telewizyjne | tylko w Polsce: TVP VOD, TVP GO i CDA jako aplikacje HbbTV, bez anteny (we Włoszech RaiPlay) |
+| Portale telewizyjne | tylko w Polsce: TVP VOD i CDA jako aplikacje HbbTV, bez anteny (we Włoszech RaiPlay) |
 | Podcasty | najpopularniejsze w kraju według Apple i wyszukiwarka fyyd.de |
-| Archiwum Internetu | kino nieme, komedie, film noir, kreskówki, książki czytane, koncerty, wyszukiwanie |
+| Archiwum Internetu | kino nieme, komedie, film noir, kreskówki, książki czytane (osobno po polsku), koncerty, wyszukiwanie; film ma zwykle kilka plików, najmniejszy jest pierwszy |
 | Arte, ARD, ZDF i inne | programy niemieckich i francuskich telewizji publicznych z mediathekviewweb.de; część działa tylko w swoim kraju |
 | PeerTube | filmy z niezależnych serwerów, wyszukiwarka sepiasearch.org |
 | hearthis.at | sety i utwory DJ-ów |
+
+Tylko gdy w Ustawienia → Kraj i język wybrana jest Polska:
+
+| Serwis | Co jest w środku |
+|---|---|
+| TVP | kanały na żywo razem z regionalnymi, powtórki z ostatnich dni, filmy, seriale, programy, dokumenty, teatr, dla dzieci, wyszukiwanie; TVP Sport: transmisje i nagrania; odnowione cyfrowo filmy i seriale |
+| Polskie Radio | stacje na żywo, audycje z ostatnich dni, podcasty |
+| Open FM | kilkaset stacji według nastroju i gatunku, a także Radio ZET, Antyradio i TOK FM |
+| RMF ON | RMF FM, RMF Classic, RMF Maxx i stacje muzyczne według gatunku |
+| Wolne Lektury | audiobooki według epok i gatunków, wyszukiwanie |
+| ARTE po polsku | filmy, seriale, dokumenty i koncerty z polskimi napisami |
+| Sejm | dzisiejsze posiedzenia i komisje na żywo, nagrania |
+| Telewizja internetowa → Polskie bez logowania | kanały, które ich nadawcy udostępniają bez konta |
+
+Nie ma tu serwisów, które wymagają konta albo mają zabezpieczenie DRM (Polsat Box Go, Player, Canal+, WP Pilot, Ninateka, 35mm.online), ani takich, które udostępniają cudze filmy bez zgody.
 
 Żaden z nich nie wymaga konta. „Szukaj” pyta o tekst; wygodniej wpisać go w telefonie. „Pokaż dalsze” na końcu listy pobiera następną stronę. Zapytania idą prosto z La Frite, więc serwis widzi Twój adres IP, tak samo jak wtedy, gdy otwierasz go w przeglądarce.
 
@@ -120,27 +133,34 @@ Serwis z takim samym `id` zastępuje wbudowany, inne są dodawane. `"builtin": f
         "filmy": {"list": "items", "page": 20, "title": "{title}", "image": "{poster}", "info": "{year}[  ·  {length:time}]", "play": "{stream}", "kind": "video"}}
     }]}
 
-**Serwis**: `id`, `name` i `info` (tekst albo teksty w kilku językach), `icon` (radio, tv, film, music, podcast, search, star, kids, news, sport, book, series, culture), `countries` (np. `["PL"]`: pokazuj tylko tam),
-`vars` (własne skróty), `map` (inne oznaczenia krajów, np. `{"cc": {"gb": "uk"}}`), `menu`, `views`.
+**Serwis**: `id`, `name` i `info` (tekst albo teksty w kilku językach; tak samo tytuły i dopiski w widokach), `icon` (radio, tv, film, music, podcast, search, star, kids, news, sport, book, series, culture), `countries` (np. `["PL"]`: pokazuj tylko tam),
+`vars` (własne skróty), `map` (inne oznaczenia krajów, np. `{"cc": {"gb": "uk"}}`), `agent` i `referer` (nagłówki, gdy serwis ich wymaga), `menu`, `views`.
 
-**Pozycja menu** ma jedno z czterech: `url` (lista z odpowiedzi serwisu; z `view` czyta ją według widoku, a bez niego pola rozpoznaje sam; `"ask": true` najpierw pyta o tekst), `m3u` (lista M3U), `hbbtv` (aplikacja HbbTV) albo `play` (od razu gra).
+**Pozycja menu** ma jedno z pięciu: samo `view` (lista wpisana w widoku, patrz `data`), `url` (lista z odpowiedzi serwisu; z `view` czyta ją według widoku, a bez niego pola rozpoznaje sam; `"ask": true` najpierw pyta o tekst), `m3u` (lista M3U), `hbbtv` (aplikacja HbbTV) albo `play` (od razu gra).
 
 **Widok** mówi, jak czytać odpowiedź JSON, RSS albo Atom:
 
 | Pole | Znaczenie |
 |---|---|
-| `list` | gdzie jest lista, np. `result.items`; w RSS nazwa znacznika, np. `item`; bez niego cała odpowiedź jest listą |
+| `list` | gdzie jest lista, np. `result.items`; `zones.*.items` zbiera listy ze wszystkich pozycji `zones`; w RSS nazwa znacznika, np. `item`; bez niego cała odpowiedź jest listą |
+| `data` | lista wpisana od razu w opisie, bez pobierania czegokolwiek |
 | `title`, `image`, `info`, `date`, `size`, `subs` | tytuł, obrazek, dopisek, data, rozmiar w bajtach, plik z napisami |
 | `play` | adres nagrania |
-| `resolve` | gdy adres trzeba dopiero pobrać: `{"url": "...", "play": ["pole", "pole zapasowe"]}` |
-| `open` | gdy pozycja jest katalogiem: `{"view": "...", "url": "...", "vars": {...}}`; zamiast `url` może być `resolve` |
+| `resolve` | gdy adres trzeba dopiero pobrać: `{"url": "...", "play": ["pole", "pole zapasowe"]}`; `"deny": {"geo": "pole", "drm": "pole"}` mówi, po czym poznać blokadę kraju i DRM |
+| `open` | gdy pozycja jest katalogiem: `{"view": "...", "url": "...", "vars": {...}}`; zamiast `url` może być `resolve`; z `only` tylko niektóre pozycje są katalogami, a reszta gra |
+| `join` | druga lista, z której bierze się resztę danych: `{"url": "...", "list": "...", "by": "id", "key": "{.}", "as": "s"}`; jej pola to potem `{s.nazwa}` |
 | `kind` | video, audio, radio, live albo image |
 | `page` | ile pozycji ma strona; gdy przyjdzie tyle samo, na końcu jest „Pokaż dalsze” |
-| `only` | tylko pozycje z podanym zakończeniem pola: `{"field": "name", "ends": [".mp4"]}` |
+| `next` | adres następnej strony, gdy wynika z odpowiedzi, np. z daty ostatniej pozycji |
+| `only`, `not` | które pozycje pokazać, a które pominąć: `{"field": "name", "ends": [".mp4"]}`, `is` (równe), `has` (zawiera), a samo `field` znaczy „jest i nie jest puste”; kilka warunków w `[ ]` |
+| `sort` | `title`, `size` albo `date` |
+| `skip` | 1: gdy lista ma jeden katalog, otwórz go od razu |
 | `icon` | ikona pozycji bez obrazka |
 
-**Szablony**: `{pole}`, `{a.b.0.c}` w głąb odpowiedzi, `{a??b}` pierwsze niepuste, `{pole:url}` i `{pole:path}` do adresu, `{pole:time}` czas z sekund, `{pole:country}` nazwa kraju z kodu.
-Tekst w nawiasach `[ ]` w tytule i dopisku znika, gdy pole w środku jest puste. Znane są też `{CC}` i `{cc}` (kraj), `{country}`, `{lang}`, `{q}` (wpisany tekst), `{page}`, `{page0}` i `{offset}`.
+**Szablony**: `{pole}`, `{a.b.0.c}` w głąb odpowiedzi, `{a??b}` pierwsze niepuste, `{pole:url}` i `{pole:path}` do adresu, `{pole:time}` czas z sekund, `{pole:country}` nazwa kraju z kodu,
+`{pole:size}` rozmiar z bajtów, `{pole:day}` i `{pole:clock}` dzień i godzina z daty, `{pole:noq}` adres bez parametrów, `{pole:320x180}` adres obrazka z miejscem na rozmiar; kilka po kolei: `{pole:noq:url}`.
+Z tablicy: `{typy.[id=5].nazwa}` i `{typy.[nazwa~sport].adres}` wybierają pozycję po polu, `{adresy.[~.m3u8]}` napis po fragmencie, a `{/a.b}` liczy się od początku odpowiedzi.
+Tekst w nawiasach `[ ]` w tytule i dopisku znika, gdy pole w środku jest puste. Znane są też `{CC}` i `{cc}` (kraj), `{country}`, `{lang}`, `{q}` (wpisany tekst), `{page}`, `{page0}`, `{offset}`, `{today}`, `{today-1}` (daty), `{zone}` (strefa, np. +0100), `{#}` (numer pozycji), `{.}` (cała pozycja) i `{self}` (adres tej listy).
 W RSS nazwy podaje się bez przedrostka (`{duration}`, nie `itunes:duration`), atrybut to `{enclosure@url}`, a pole całego kanału `{channel/title}`.
 Adresy nagrań muszą zaczynać się od `http://` albo `https://`.
 
@@ -233,6 +253,20 @@ Kanał+ i kanał- chodzą po liście, z której kanał został wybrany, więc po
 
 Listy iptv-org zbierają strumienie dostępne publicznie. Część bywa wyłączona albo działa tylko w swoim kraju; klient pisze wtedy, że kanału nie da się otworzyć.
 SFTP zapamiętuje klucz serwera przy pierwszym połączeniu i odmawia, gdy klucz się zmieni. Film zapamiętuje miejsce przerwania.
+
+## Wygląd
+
+**Na telewizorze**: Ustawienia → Wygląd. Każdy kafelek jest namalowany swoim stylem: Biały (domyślny), Grafit, Granat, Krem, Szałwia, Bordo, Noc, Wysoki kontrast i Kolorowy. OK przełącza od razu.
+
+**W przeglądarce**: `http://tvhbox.local/` → Wygląd. „Zrób własny z tego” albo „Dodaj własny styl” otwiera edytor, a każda zmiana jest od razu widoczna na telewizorze. Bez zapisania wraca poprzedni wygląd.
+
+* Dziewięć kolorów, w tym dwa tła (gdy są różne, menu ma przejście tonalne), zaokrąglenia, cienie i grubość ramki.
+* „Ułóż z jednego koloru” dobiera resztę do wybranego odcienia, w wersji jasnej albo ciemnej.
+* **Kalibracja**: jasność, kontrast pól, nasycenie i ciepło barw. Przydaje się, gdy na danym telewizorze pola zlewają się z tłem albo biel razi.
+* **Czytelność jest pilnowana.** Gdy tekst za słabo odcina się od tła (mniej niż 4,5 do 1), tvhbox poprawia kolor i pisze, co zmienił.
+* Styl można zapisać do pliku i wczytać na innym tvhbox. Własnych mieści się 16.
+
+Przejście tonalne rysuje tylko układ graficzny; przy `gpu=0` tło jest jednolite. Kody QR są zawsze czarne na białym, żeby telefon je odczytał.
 
 ## Pusty serwer: kreator kanałów
 
@@ -396,6 +430,8 @@ Hasła do serwerów leżą tam zwykłym tekstem.
 * **Czarny ekran zamiast menu albo menu w paskach**: wpisz w `tvhbox.txt` `gpu=0`. Menu rysuje wtedy procesor. Klient przechodzi na to także sam,
   gdy układ graficzny się zawiesi albo zgłosi błąd.
 * **Nic nie widać od początku**: `komunikaty=1` pokaże napisy jądra. `raport.txt` na pendrivie mówi, czy skrypt startowy w ogóle ruszył.
+* **Film z internetu staje**: Ustawienia → O systemie → „Film z internetu” pokazuje liczbę połączeń, ich łączną prędkość i to, ile film potrzebuje. Gdy prędkość jest mniejsza, tvhbox zbiera większy zapas,
+  ale lepiej wziąć mniejszy plik tego samego filmu (na liście jest wyżej). W Archiwum Internetu o prędkości decyduje jego serwer, a nie Twoje 100 Mb/s.
 * **Zacina się obraz**: Ustawienia → O systemie pokazuje dekoder, pamięć i stan odbioru. Gdy obraz stoi dłużej niż parę sekund, przyślij dziennik od razu po tym, przed zmianą kanału.
 * **„Volume was not properly unmounted” w dzienniku**: pendrive został kiedyś odłączony w trakcie pracy i ma to zapisane. Nie przeszkadza, a usuwa to na komputerze
   `sudo fsck.fat -a /dev/sdX1` (sdX1 to partycja pendrive'a).
@@ -433,14 +469,19 @@ Bez CEC wszystko da się obsłużyć pilotem na podczerwień, telefonem albo kla
 
 ## Co sprawdzone, a co nie
 
-**Na prawdziwej La Frite (0.5.2, według Twoich dzienników z 24.12):** start z SPI z firmware'em tvhbox, HDMI 1920x1080 i 1280x720, menu rysowane przez Mali-450, dekodowanie HEVC i H.264
+**Na prawdziwej La Frite (według Twoich dzienników):** start z SPI z firmware'em tvhbox, HDMI 1920x1080 i 1280x720, menu rysowane przez Mali-450, dekodowanie HEVC i H.264
 w układzie, także powrót obrazu po przerwanej pracy dekodera, dźwięk, TVHeadend z 232 kanałami, portale nadawców z zapisem ustawień, kanały TVP z internetu, transmisje i filmy bez DRM w TVP VOD, filmy z CDA, radio Emitel,
-pilot podczerwieni. Wolna pamięć przez półtorej godziny stała w miejscu, około 90 MB z 420. Tego, co jest nowe w 0.5.3 i 0.6, na płytce jeszcze nie było.
+pilot podczerwieni. Wolna pamięć przez półtorej godziny stała w miejscu, około 90 MB z 420. 0.6 (dziennik z 25.12): radio i serwisy z internetu, TVP VOD na żywo i CDA bez anteny. TVP GO nie podawało już adresów, a filmy z Archiwum stawały; obu rzeczy dotyczy 0.7,
+której na płytce jeszcze nie było.
 
 **W emulatorach i na komputerze:**
 
-* pierwsze uruchomienie, kraj i język, praca bez serwera, serwisy, opisy, półka ostatnio otwieranych, serwer czasu, kodowania napisów i strona www po polsku i po angielsku w prawdziwej przeglądarce (193 sprawdziany, `testy/test_start.py`,
+* pierwsze uruchomienie, kraj i język, praca bez serwera, serwisy, opisy, półka ostatnio otwieranych, serwer czasu, kodowania napisów i strona www po polsku i po angielsku w prawdziwej przeglądarce (279 sprawdzianów, `testy/test_start.py`,
   te same także z kontrolą błędów pamięci). Serwer znikał i wracał w trakcie. Serwisy były przy tym udawane, a kształt ich odpowiedzi obejrzałem 25.12 w przeglądarce na prawdziwych stronach,
+* polskie serwisy: na prawdziwych stronach obejrzałem 25.12 odpowiedzi TVP, TVP Sport, odnowionych archiwów, Open FM (kategorie i stacje dodatkowe), RMF ON, Sejmu i polskiej półki Archiwum.
+  W teście odpowiadają udawane serwery z wymyślonymi pozycjami w tych samych kształtach (`testy/serwisy_pl.py`),
+* filmy z daleka: udawany serwer, który daje jednemu połączeniu 330 albo 700 kB/s, wpuszcza tylko jedno albo dwa i zrywa co czwartą odpowiedź. Film 5 Mb/s przy 330 kB/s na połączenie otwiera się w 2 sekundy i gra bez przerw,
+* style: każdy gotowy i 150 losowych, za każdym razem policzony kontrast tekstu; wybór pilotem, restart, edytor w prawdziwej przeglądarce, rysowanie programowe i przez OpenGL,
 * pierwszy start z SPI w QEMU: puste ustawienia, wybór kraju, odcięcie zasilania i drugi start bez pytań,
 * rozpoznawanie odpowiedzi serwisów: kilkadziesiąt tysięcy losowo zepsutych opisów, odpowiedzi JSON i kanałów RSS bez błędu pamięci (`testy/serwisy_test.c`),
 * obraz HEVC po zmianie kanału: cały klient w QEMU z wirtualnym dekoderem jądra, któremu dodałem te same powody odmowy, jakie ma układ La Frite. 0.5 traciła obraz w 3 z 12 zmian,
@@ -474,7 +515,8 @@ pilot podczerwieni. Wolna pamięć przez półtorej godziny stała w miejscu, ok
   Sprawdzone: start, cofnięcie na początek, powrót na żywo, skoki, pauza, sześć rodzajów list i koniec nadawania (`testy/nazywo.py`),
 * okładki z programu Emitela: API obejrzane w przeglądarce, a do prób odtworzone z wymyślonymi audycjami; nazwy 25 kanałów porównane z listą z Twojego serwera.
 
-**Nie sprawdzone, bo wymaga Twojej płytki, anteny albo polskiego internetu:** 0.6 na płytce, serwisy z internetu z samej La Frite, portale TVP VOD, TVP GO i CDA otwierane bez anteny wprost z internetu, podpowiedź kraju z języka telewizora (CEC), oglądanie od początku z prawdziwego serwera TVP (adres strumienia działa tylko w Polsce),
+**Nie sprawdzone, bo wymaga Twojej płytki, anteny albo polskiego internetu:** 0.7 na płytce; odtwarzanie z serwisu TVP (działa tylko w Polsce, a ja sprawdzam spoza niej),
+lista „Wszystkie stacje” w Open FM, Polskie Radio, Wolne Lektury i ARTE po polsku (te strony mnie nie wpuściły, opis powstał z kodu wtyczek Kodi i Enigma2 oraz ze źródeł Wolnych Lektur), prędkość Archiwum Internetu na Twoim łączu, podpowiedź kraju z języka telewizora (CEC), oglądanie od początku z prawdziwego serwera TVP (adres strumienia działa tylko w Polsce),
 zmiany w sterowniku dekodera (zastępowanie brakującej klatki) na prawdziwym układzie, szybkość dużych stron na La Frite (TVP VOD to ponad 3 MB skryptów i otwiera się u Ciebie przez 12–14 sekund),
 połączenia z Emitelem, Wikipedią, TVmaze i TMDB z samej La Frite, CEC z Twoim telewizorem (dziennik pokazuje przewód HDMI bez żyły CEC).
 
@@ -493,6 +535,7 @@ Wygląd menu jest własny, tylko w duchu dekoderów z oprogramowaniem ADB; nie m
 
 Okładki: zdjęcia z programu TV Emitela (należą do ich właścicieli), hasła i obrazki z Wikipedii (teksty CC BY-SA, obrazki na licencjach podanych przy plikach), dane i obrazki TVmaze (tvmaze.com, CC BY-SA),
 TMDB: This product uses the TMDB API but is not endorsed or certified by TMDB. Plakaty należą do ich właścicieli i służą tu tylko do pokazania w domu.
+Opisy polskich serwisów powstały po przejrzeniu publicznych wtyczek Kodi i Enigma2; w paczce nie ma ich kodu. Znaki i nagrania należą do nadawców.
 W paczce nie ma żadnych okładek, adresów strumieni ani plików z aplikacji nadawców; opisy serwisów mają tylko adresy ich publicznych API i stron startowych.
 
 Kraje, języki i strefy czasowe: Unicode CLDR (Unicode License) i baza stref IANA (domena publiczna).
