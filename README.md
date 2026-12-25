@@ -1,4 +1,4 @@
-# tvhbox 0.7 dla La Frite (AML-S805X-AC, 512 MB i 1 GB)
+# tvhbox 0.8 dla La Frite (AML-S805X-AC, 512 MB i 1 GB)
 
 Klient TVHeadend, który startuje z pendrive'a albo z kości SPI NOR i cały działa z pamięci RAM: telewizja, program TV, nagrania,
 radio, filmy i serwisy z internetu, pilot w telefonie. Serwer TVHeadend nie jest konieczny. Jądro mainline z łatkami LibreELEC 13, obraz przez DRM/KMS, dekodowanie MPEG-2, H.264 i HEVC w układzie,
@@ -7,19 +7,15 @@ menu na bibliotekach EFL rysowane przez Mali-450. Steruje się pilotem na podcze
 **Zanim zaczniesz.** Od 0.3 każda wersja jest sprawdzana u mnie tylko w emulatorach i na komputerze (co dokładnie, jest na końcu), a dopiero u Ciebie na prawdziwej La Frite.
 Dlatego nową wersję wypróbuj najpierw z pendrive'a, a do SPI wgrywaj ją dopiero wtedy, gdy wszystko działa.
 
-## Co nowego w 0.7
+## Co nowego w 0.8
 
-* **Polskie serwisy** w Źródła → Serwisy z internetu: TVP (kanały na żywo, powtórki, filmy, seriale, sport, odnowione archiwa), Polskie Radio, Open FM, RMF ON, Wolne Lektury, ARTE po polsku i Sejm.
-  W „Telewizja internetowa” jest lista polskich kanałów, które nie wymagają logowania. Co z tego sprawdziłem, a co może potwierdzić dopiero Twoje polskie łącze, jest na końcu.
-* **TVP GO zniknęło z listy.** TVP zapowiedziała jego zamknięcie i przeniesienie do TVP VOD. U Ciebie strona jeszcze się otwierała, ale nie podała adresu żadnego kanału ani filmu. Zastępuje go serwis TVP.
-* **Filmy z internetu** (Archiwum Internetu i inne pliki z daleka): tvhbox pobiera jeden film kilkoma połączeniami naraz i zbiera zapas w pamięci. Gdy łącze nie nadąża, zbiera większy zapas zamiast stawać co kilka sekund.
-  Poprawiony jest też nasz błąd: po każdej takiej przerwie klient niepotrzebnie otwierał dekoder od nowa.
-* **Wygląd.** Dziewięć gotowych stylów na telewizorze, a w przeglądarce edytor własnych. Dotychczasowy biały jest dalej domyślny.
-* Opisy serwisów umieją więcej: łączenie dwóch list, filtry, sortowanie, rozpoznawanie blokady kraju i DRM, własne nagłówki (niżej).
-* W dzienniku widać, czego serwer nadawcy odmówił portalowi HbbTV.
+* **Opieka rodzicielska.** Po ustawieniu PIN-u tvhbox po każdym włączeniu startuje w trybie dziecka: zablokowane kanały, źródła i serwisy znikają ze wszystkich list, Ustawień nie ma, a menu ma osobny, kolorowy wygląd.
+  Kłódki zakłada się na telewizorze albo na stronie www. Na wypadek zapomnienia jest kod ratunkowy.
+* **Hasło do strony www.** Użytkownik nazywa się `admin`. Bez hasła strona działa jak dotąd, a pilot w telefonie nie pyta o nie nigdy.
 * Firmware startowy jest ten sam co w 0.3. **Kto ma 0.3 albo nowszą, podmienia `tvhbox.bin` i `boot.scr` albo używa aktualizacji na stronie www.** Stary `tvhbox.txt` zostaje.
 
-Wcześniej, w 0.6: praca bez serwera TVHeadend, kraj i język, serwisy z internetu według opisów, podcast albo API z samego adresu, kodowanie napisów według kraju, ostatnio otwierane na stronie Start.
+Wcześniej, w 0.7: polskie serwisy (TVP, Polskie Radio, Open FM, RMF ON, Wolne Lektury, ARTE po polsku, Sejm), pobieranie filmów kilkoma połączeniami, dziewięć stylów wyglądu i edytor własnych.
+W 0.6: praca bez serwera TVHeadend, kraj i język, serwisy z internetu według opisów, podcast albo API z samego adresu, kodowanie napisów według kraju, ostatnio otwierane na stronie Start.
 W 0.5.3: oglądanie od początku na kanałach TVP, przewijanie transmisji z internetu, okładki z programu TV Emitela, komunikat o filmie z zabezpieczeniem DRM.
 W 0.5.2: koniec z brakiem pamięci po włączeniu prądu, transmisje i przeglądanie w TVP VOD, zajętość pamięci w dzienniku.
 W 0.5.1: obraz HEVC nie staje po zmianie kanału, obraz bez przycięcia przy 1280x720, zgody i ustawienia portali zostają po restarcie, strzałki i OK na kafelkach nadawcy,
@@ -30,7 +26,7 @@ aktualizacja przez przeglądarkę, start z SPI bez pendrive'a.
 
 ## Zalecana kolejność
 
-1. **Pendrive.** Wgraj obraz `tvhbox-lafrite-0.7.img.gz` (Etcher, Raspberry Pi Imager; kasuje zawartość pendrive'a) albo skopiuj pięć plików
+1. **Pendrive.** Wgraj obraz `tvhbox-lafrite-0.8.img.gz` (Etcher, Raspberry Pi Imager; kasuje zawartość pendrive'a) albo skopiuj pięć plików
    z folderu `pendrive/` na partycję FAT32. Z wersji 0.2.x wystarczy podmienić i dodać `boot.scr`, `tvhbox.bin`, `tvhbox-fw.bin`
    i `tvhbox-uboot.bin`, a swój `tvhbox.txt` zostawić (z `etap=1`).
 2. **Start z pendrive'a** (`etap=1`). SPI zostaje bez zmian. Sprawdź obraz, dźwięk, menu i sieć.
@@ -268,6 +264,51 @@ SFTP zapamiętuje klucz serwera przy pierwszym połączeniu i odmawia, gdy klucz
 
 Przejście tonalne rysuje tylko układ graficzny; przy `gpu=0` tło jest jednolite. Kody QR są zawsze czarne na białym, żeby telefon je odczytał.
 
+## Opieka rodzicielska
+
+**Włączenie**: Ustawienia → Opieka rodzicielska → Tryb dziecka, albo `http://tvhbox.local/` → Opieka. Podajesz PIN (4–8 cyfr) i wybierasz, co dziecko ma widzieć na początek:
+
+| Wybór | Kanały TV i nagrania | Internet, pendrive'y, UPnP |
+|---|---|---|
+| Kanały TV, a z internetu i plików tylko to, co odblokuję | widoczne | ukryte |
+| Wszystko oprócz tego, co zablokuję | widoczne | widoczne |
+| Tylko to, co odblokuję | ukryte | ukryte |
+
+To ustawienie dotyczy rzeczy bez kłódki, także tych, które dopiero dojdą, np. nowych kanałów po skanowaniu.
+
+**Kod ratunkowy** (12 cyfr) pokazuje się raz, zaraz po ustawieniu PIN-u. Zapisz go i schowaj. Wpisany zamiast PIN-u albo hasła otwiera tvhbox i pozwala ustawić nowe.
+
+**Tryb dziecka** włącza się po każdym starcie, po uśpieniu telewizora i na żądanie. Co się wtedy zmienia:
+
+* zablokowanego kanału nie ma na listach, w programie TV, w Szukaj ani pod jego numerem, a P+ i P- go omijają; nie włączy go też telefon,
+* w Źródłach i na stronie Start jest tylko to, co odblokowane; „Ostatnio otwierane” pokazuje tylko rzeczy otwarte w trybie dziecka,
+* nagrania można oglądać, ale nie usuwać ani planować,
+* zamiast Ustawień jest kłódka. OK na niej pyta o PIN; dobry PIN przywraca pełny widok do uśpienia albo wyłączenia,
+* menu ma osobny wygląd (domyślnie Kolorowy, do zmiany w Opiece), a Start zaczyna się od bajek, które właśnie lecą.
+
+**Kłódki**, w pełnym widoku po ustawieniu PIN-u:
+
+* Ustawienia → Opieka rodzicielska → Kłódki: kanały, radio, grupy, źródła, serwisy i pozycje ich menu, nagrania, portale nadawców,
+* strona www → Opieka: to samo z wyszukiwarką, wygodniej przy wielu kanałach,
+* podczas oglądania: strzałka w prawo dwa razy → „Zablokuj kanał dla dziecka”,
+* na stronie Źródła strzałka w prawo na dowolnym serwisie, folderze, filmie albo stacji.
+
+Kłódka na grupie albo katalogu obejmuje wszystko w środku, a pojedynczą rzecz w nim można odblokować: katalog widać wtedy tylko z nią. Kanał jest zapamiętany po numerze i po nazwie, więc kłódka zostaje po zmianie jednego z nich.
+
+**Zabezpieczenia.** Po pięciu złych PIN-ach jest minuta przerwy, po następnych pięciu dwie i tak dalej do 32 minut; wyłączenie prądu jej nie skraca. PIN, hasło i kod są zapisane tylko jako skróty (PBKDF2).
+Gdy przepadnie i PIN, i kod: włącz tvhbox z pendrive'em, na którym jest plik `tvhbox-odblokuj.txt` (może być pusty). PIN i hasło znikną, kłódki zostaną. Potem skasuj ten plik.
+To znaczy też, że opieka działa wobec dziecka z pilotem i telefonem, a nie wobec kogoś, kto zna tę instrukcję i ma dostęp do płytki.
+
+## Hasło do strony www
+
+`http://tvhbox.local/` → Opieka → Hasło do tej strony, albo Ustawienia → Opieka rodzicielska na telewizorze. Użytkownik: `admin`, hasło co najmniej 6 znaków.
+
+* Hasła wymagają: stan, dziennik, ustawienia, wygląd, opieka, źródła, HbbTV, aktualizacja i restart. **Pilot w telefonie (`/remote`) działa bez hasła**, ale w trybie dziecka pokazuje tylko to, co telewizor.
+* Gdy jest PIN, a nie ma osobnego hasła, strona pyta o PIN.
+* Logowanie trwa 12 godzin od ostatniego użycia i kończy się po restarcie. Po pięciu złych próbach jest przerwa.
+* Skrypty: `curl -u admin:hasło http://tvhbox.local/log`.
+* Połączenie w domowej sieci to zwykłe `http`, bez szyfrowania. Nie używaj tu hasła, które masz gdzie indziej, i nie wystawiaj tej strony do internetu.
+
 ## Pusty serwer: kreator kanałów
 
 Gdy klient połączy się z TVHeadend, a lista kanałów jest pusta, kreator otwiera się sam. Zawsze można go też otworzyć:
@@ -420,7 +461,7 @@ Wszystko oprócz etapu można zmienić na ekranie i na stronie www. Plik przydaj
     haslo=
 
 `etap=0` próba firmware'u startowego z RAM, `etap=1` start z pendrive'a, `etap=2` kopia SPI i zapis samego tvhbox od 2 MB, `etap=3` start z SPI.
-Pozostałe klucze są opisane w samym pliku.
+Pozostałe klucze są opisane w samym pliku. PIN-u i hasła do strony www w nim nie ma: są razem ze źródłami w pamięci stałej.
 
 Ustawienia, źródła, własne opisy serwisów, przypomnienia i miejsca przerwania filmów są zapisywane na pendrivie startowym (`etap=1`) albo w SPI (po instalacji).
 Hasła do serwerów leżą tam zwykłym tekstem.
@@ -463,7 +504,7 @@ Bez CEC wszystko da się obsłużyć pilotem na podczerwień, telefonem albo kla
 |---|---|
 | 0x000000 | firmware startowy (producenta albo tvhbox), 2 MB |
 | 0x200000 | tvhbox: jądro, sterowniki, klient, menu, silnik stron HbbTV (14,0 z 14,4 mln bajtów) |
-| 0xFC0000 | źródła, opisy serwisów, ostatnio otwierane, przypomnienia, miejsca przerwania filmów, zgody i ustawienia portali (dwie kopie na zmianę) |
+| 0xFC0000 | źródła, opisy serwisów, własne style, kłódki i skrót PIN-u, ostatnio otwierane, przypomnienia, miejsca przerwania filmów, zgody i ustawienia portali (dwie kopie na zmianę) |
 | 0xFE0000 | ustawienia |
 | 0xFF0000 | polecenie jednorazowego startu i licznik nieudanych startów |
 
@@ -471,8 +512,8 @@ Bez CEC wszystko da się obsłużyć pilotem na podczerwień, telefonem albo kla
 
 **Na prawdziwej La Frite (według Twoich dzienników):** start z SPI z firmware'em tvhbox, HDMI 1920x1080 i 1280x720, menu rysowane przez Mali-450, dekodowanie HEVC i H.264
 w układzie, także powrót obrazu po przerwanej pracy dekodera, dźwięk, TVHeadend z 232 kanałami, portale nadawców z zapisem ustawień, kanały TVP z internetu, transmisje i filmy bez DRM w TVP VOD, filmy z CDA, radio Emitel,
-pilot podczerwieni. Wolna pamięć przez półtorej godziny stała w miejscu, około 90 MB z 420. 0.6 (dziennik z 25.12): radio i serwisy z internetu, TVP VOD na żywo i CDA bez anteny. TVP GO nie podawało już adresów, a filmy z Archiwum stawały; obu rzeczy dotyczy 0.7,
-której na płytce jeszcze nie było.
+pilot podczerwieni. Wolna pamięć przez półtorej godziny stała w miejscu, około 90 MB z 420. 0.6 (dziennik z 25.12): radio i serwisy z internetu, TVP VOD na żywo i CDA bez anteny. TVP GO nie podawało już adresów, a filmy z Archiwum stawały; obu rzeczy dotyczy 0.7.
+0.7 i 0.8 na płytce jeszcze nie było.
 
 **W emulatorach i na komputerze:**
 
@@ -481,6 +522,8 @@ której na płytce jeszcze nie było.
 * polskie serwisy: na prawdziwych stronach obejrzałem 25.12 odpowiedzi TVP, TVP Sport, odnowionych archiwów, Open FM (kategorie i stacje dodatkowe), RMF ON, Sejmu i polskiej półki Archiwum.
   W teście odpowiadają udawane serwery z wymyślonymi pozycjami w tych samych kształtach (`testy/serwisy_pl.py`),
 * filmy z daleka: udawany serwer, który daje jednemu połączeniu 330 albo 700 kB/s, wpuszcza tylko jedno albo dwa i zrywa co czwartą odpowiedź. Film 5 Mb/s przy 330 kB/s na połączenie otwiera się w 2 sekundy i gra bez przerw,
+* opieka rodzicielska i hasło: 134 sprawdziany (`testy/test_opieka.py`), także z kontrolą błędów pamięci. Prawdziwy TVHeadend z 14 kanałami: każda droga do zablokowanego kanału (lista, numer, P+ i P-, program, szukanie, telefon,
+  nagrania, kłódka na grupie, zmiana w trakcie oglądania), serwisy i foldery, zgadywanie PIN-u i hasła, restart w czasie przerwy, kod ratunkowy, pendrive z plikiem, wszystkie strony i polecenia www bez logowania, a całość także w prawdziwej przeglądarce,
 * style: każdy gotowy i 150 losowych, za każdym razem policzony kontrast tekstu; wybór pilotem, restart, edytor w prawdziwej przeglądarce, rysowanie programowe i przez OpenGL,
 * pierwszy start z SPI w QEMU: puste ustawienia, wybór kraju, odcięcie zasilania i drugi start bez pytań,
 * rozpoznawanie odpowiedzi serwisów: kilkadziesiąt tysięcy losowo zepsutych opisów, odpowiedzi JSON i kanałów RSS bez błędu pamięci (`testy/serwisy_test.c`),
@@ -515,7 +558,7 @@ której na płytce jeszcze nie było.
   Sprawdzone: start, cofnięcie na początek, powrót na żywo, skoki, pauza, sześć rodzajów list i koniec nadawania (`testy/nazywo.py`),
 * okładki z programu Emitela: API obejrzane w przeglądarce, a do prób odtworzone z wymyślonymi audycjami; nazwy 25 kanałów porównane z listą z Twojego serwera.
 
-**Nie sprawdzone, bo wymaga Twojej płytki, anteny albo polskiego internetu:** 0.7 na płytce; odtwarzanie z serwisu TVP (działa tylko w Polsce, a ja sprawdzam spoza niej),
+**Nie sprawdzone, bo wymaga Twojej płytki, anteny albo polskiego internetu:** 0.7 i 0.8 na płytce; odtwarzanie z serwisu TVP (działa tylko w Polsce, a ja sprawdzam spoza niej),
 lista „Wszystkie stacje” w Open FM, Polskie Radio, Wolne Lektury i ARTE po polsku (te strony mnie nie wpuściły, opis powstał z kodu wtyczek Kodi i Enigma2 oraz ze źródeł Wolnych Lektur), prędkość Archiwum Internetu na Twoim łączu, podpowiedź kraju z języka telewizora (CEC), oglądanie od początku z prawdziwego serwera TVP (adres strumienia działa tylko w Polsce),
 zmiany w sterowniku dekodera (zastępowanie brakującej klatki) na prawdziwym układzie, szybkość dużych stron na La Frite (TVP VOD to ponad 3 MB skryptów i otwiera się u Ciebie przez 12–14 sekund),
 połączenia z Emitelem, Wikipedią, TVmaze i TMDB z samej La Frite, CEC z Twoim telewizorem (dziennik pokazuje przewód HDMI bez żyły CEC).
