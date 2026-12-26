@@ -1,31 +1,39 @@
-# tvhbox 0.11.1 dla La Frite (AML-S805X-AC, 512 MB i 1 GB)
+# tvhbox 0.12.2 dla La Frite (AML-S805X-AC, 512 MB i 1 GB)
 
-Klient TVHeadend, który startuje z pendrive'a albo z kości SPI NOR i cały działa z pamięci RAM: telewizja, program TV, nagrania,
-radio, filmy i serwisy z internetu, gry z komputera, pilot w telefonie. Serwer TVHeadend nie jest konieczny. Jądro mainline z łatkami LibreELEC 13, obraz przez DRM/KMS, dekodowanie MPEG-2, H.264 i HEVC w układzie,
+Klient TVHeadend, który startuje z pendrive'a albo z kości SPI NOR i cały działa z pamięci RAM: telewizja, program TV, nagrania, radio, filmy i serwisy z internetu, ulubione,
+panel urządzeń w domu, pogoda i własne aplikacje, gry z komputera, pilot w telefonie. Serwer TVHeadend nie jest konieczny. Jądro mainline z łatkami LibreELEC 13, obraz przez DRM/KMS, dekodowanie MPEG-2, H.264 i HEVC w układzie,
 menu na bibliotekach EFL rysowane przez Mali-450. Steruje się pilotem na podczerwień (np. od boxa z Androidem), pilotem telewizora, telefonem, klawiaturą albo padem.
 
 **Zanim zaczniesz.** Od 0.3 każda wersja jest sprawdzana u mnie tylko w emulatorach i na komputerze (co dokładnie, jest na końcu), a dopiero u Ciebie na prawdziwej La Frite.
 Dlatego nową wersję wypróbuj najpierw z pendrive'a, a do SPI wgrywaj ją dopiero wtedy, gdy wszystko działa.
 
-## Co nowego w 0.11.1
+## Co nowego w 0.12.2
 
-* **Instalacja z pendrive'a przenosi do SPI wszystko:** oprócz ustawień także źródła, PIN i kłódki, style, zgody portali, sparowane komputery i nauczone piloty oraz pady. W 0.11 i starszych dane zostawały na pendrivie, a z SPI wracały dawne.
-  Czego na pendrivie nie ma, zostaje takie, jakie było w SPI. Poprzednia wersja danych zostaje jako druga kopia.
-* Pierwszy start ze świeżego pendrive'a bierze ustawienia, źródła i PIN z SPI, więc nie pyta od nowa o kraj i serwer. SPI tylko czyta, a zmiany zapisuje na pendrivie.
-* Ustawienie zmienione po instalacji zostaje także wtedy, gdy pendrive jest potem wyjęty albo znowu włożony. Wcześniej mogły wrócić te z dnia instalacji.
-* Gdy w SPI jest już firmware startowy tvhbox (od 0.3), instalacja to jedno pytanie, a pierwsze 2 MB nie są zapisywane.
-* Ustawienia na pendrivie zapisują się zawsze. W 0.11 nowy `tvhbox.txt` miał tyle komentarzy, że brakowało w nim miejsca na zmiany i działały one tylko do restartu.
-* Gdy zapora na komputerze blokuje DLNA, tvhbox pisze, który komputer nie wpuszcza, zamiast „Nie widzę serwerów”.
-* Ustawienia → O systemie → „Dane trwałe” pokazuje, ile miejsca zajmują dane.
+* **Klucze bez komputera.** Dom → Urządzenia → Konto Xiaomi albo Konto Smart Life: telewizor pokazuje kod QR, telefon go skanuje i zatwierdza, a tvhbox sam pobiera klucze. To samo działa na `http://tvhbox.local/dom`.
+  Karta urządzenia, które czeka na klucz, ma skrót „Pobierz klucz z konta”. Dla eWeLink (Sonoff) zostaje `klucze.py`.
+* Długie opisy kart widać w całości w oknie szczegółów.
 
-## Co nowego w 0.11
+## Co nowego w 0.12.1
 
-* **Gry z komputera (Steam).** Gra działa na komputerze, a tvhbox pokazuje ją na telewizorze przez Steam Remote Play: Źródła → Gry z komputera (Steam). Na komputerze nic się nie instaluje.
-* **Pady USB**, na kablu albo z własnym odbiornikiem radiowym. 574 modele tvhbox zna od razu, reszty uczy się z ekranu. Pad steruje też całym menu.
-* W menu otwartym nad filmem widać teraz ramkę wyboru.
+* **Dom znajduje nowsze urządzenia Tuya** (Smart Life, Setti+, LSC i podobne). Takie urządzenie milczy, dopóki nikt go nie zapyta, a 0.12 tylko nasłuchiwała.
+* Działa barwa bieli żarówek Tuya. W 0.12 suwak nic nie zmieniał.
+* `narzedzia/klucze.py` pobiera klucze z eWeLink, Xiaomi i Smart Life albo Tuya Smart, wczytuje je do tvhbox i sprawdza, co odpowiada. Zastępuje `klucze-ewelink.py`.
+* `narzedzia/iot-skan.py` widzi nowsze urządzenia Tuya i podaje nazwy z routera.
+
+## Co nowego w 0.12
+
+* **Dom.** Gniazdka, żarówki, oczyszczacze i czujniki z domowej sieci na jednym panelu, podzielone na pokoje: Sonoff (eWeLink), Xiaomi, Tuya i Smart Life, Shelly, Tasmota, Yeelight, WLED, WiZ, TP-Link Kasa,
+  a przez MQTT i Home Assistant także Zigbee, głowice grzejników i stacje pogodowe 433 MHz. Nowe urządzenia dochodzą same, niedostępne zostają z napisem „Brak połączenia od …”.
+* **Aplikacje.** Małe programy z własnym panelem w stałej ramce, na telewizorze, w telefonie i w przeglądarce. Dodaje się je z pendrive'a, FTP, SFTP, UPnP, z adresu albo z komputera, a klucze i hasła zostają w domu.
+  Jak napisać własną, mówi `APLIKACJE.md` w paczce źródeł.
+* **Pogoda** jest pierwszą z nich: działa w tle i pokazuje temperaturę w pasku menu.
+* **Ulubione** (gwiazdka): stacje, filmy, kanały, foldery i pozycje serwisów w jednym miejscu. **Kontynuuj**: niedokończone filmy z dowolnego źródła, od miejsca przerwania.
+* `tvhbox.bin` jest mniejszy niż w 0.11.1, bo jądro jest mocniej spakowane. Zwolnione miejsce w SPI dostały dodane aplikacje. Start może przez to trwać o 2–3 sekundy dłużej.
 * Firmware startowy jest ten sam co w 0.3. **Kto ma 0.3 albo nowszą, podmienia `tvhbox.bin` i `boot.scr` albo używa aktualizacji na stronie www.** Stary `tvhbox.txt` zostaje.
 
-Wcześniej, w 0.10: odbieranie z iPada i iPhone'a (AirPlay) oraz z Androida i Windows (DLNA).
+W 0.11.1: instalacja z pendrive'a przenosi do SPI wszystkie dane, świeży pendrive bierze ustawienia z SPI, komunikat o zaporze blokującej DLNA.
+W 0.11: gry z komputera (Steam) i pady USB z nauką układu.
+W 0.10: odbieranie z iPada i iPhone'a (AirPlay) oraz z Androida i Windows (DLNA).
 W 0.9: wysyłanie radia, filmów i kanałów na głośnik Google, Chromecast i telewizor z Google Cast, dźwięk telewizora na głośniku.
 W 0.8: opieka rodzicielska (tryb dziecka, kłódki, PIN i kod ratunkowy), hasło do strony www.
 W 0.7: polskie serwisy (TVP, Polskie Radio, Open FM, RMF ON, Wolne Lektury, ARTE po polsku, Sejm), pobieranie filmów kilkoma połączeniami, dziewięć stylów wyglądu i edytor własnych.
@@ -40,7 +48,7 @@ aktualizacja przez przeglądarkę, start z SPI bez pendrive'a.
 
 ## Zalecana kolejność
 
-1. **Pendrive.** Wgraj obraz `tvhbox-lafrite-0.11.1.img.gz` (Etcher, Raspberry Pi Imager; kasuje zawartość pendrive'a) albo skopiuj pięć plików
+1. **Pendrive.** Wgraj obraz `tvhbox-lafrite-0.12.2.img.gz` (Etcher, Raspberry Pi Imager; kasuje zawartość pendrive'a) albo skopiuj pięć plików
    z folderu `pendrive/` na partycję FAT32. Z wersji 0.2.x wystarczy podmienić i dodać `boot.scr`, `tvhbox.bin`, `tvhbox-fw.bin`
    i `tvhbox-uboot.bin`, a swój `tvhbox.txt` zostawić (z `etap=1`).
 2. **Start z pendrive'a** (`etap=1`). SPI zostaje bez zmian. Sprawdź obraz, dźwięk, menu i sieć.
@@ -50,7 +58,7 @@ aktualizacja przez przeglądarkę, start z SPI bez pendrive'a.
    Gdy tvhbox znów się pokaże i napisze „Próba firmware'u udana”, firmware działa na tej płytce.
    Gdy ekran zostanie czarny dłużej niż minutę, wyłącz i włącz zasilanie: płytka wróci do oryginalnego firmware'u.
 4. **Zapis w SPI** z tego samego miejsca w menu. Najpierw powstaje na pendrivie `kopia-spi.bin` (całe 16 MB, sprawdzone odczytem), potem tvhbox razem z ustawieniami i danymi z pendrive'a,
-   na końcu firmware startowy. Wersje pośrednie można pominąć: każdy plik jest kompletny, a podział SPI jest ten sam od 0.3. Nie wyłączaj wtedy zasilania. Po wszystkim pendrive można wyjąć.
+   na końcu firmware startowy. Wersje pośrednie można pominąć: każdy plik jest kompletny. Nie wyłączaj wtedy zasilania. Po wszystkim pendrive można wyjąć.
    Tylko ten krok może unieruchomić płytkę: gdyby po nim nie wstała, potrzebny będzie komputer z Linuksem i przewód USB A–A (opis niżej).
    **Gdy firmware tvhbox (od 0.3) już jest w SPI**, menu to rozpoznaje: punkt 3 odpada, zapisywany jest sam tvhbox od 2 MB, a firmware startowy zostaje nietknięty.
 5. **Skopiuj `kopia-spi.bin` na komputer.** Jest w niej firmware, z którym przyszła Twoja płytka.
@@ -264,6 +272,62 @@ Kanał+ i kanał- chodzą po liście, z której kanał został wybrany, więc po
 
 Listy iptv-org zbierają strumienie dostępne publicznie. Część bywa wyłączona albo działa tylko w swoim kraju; klient pisze wtedy, że kanału nie da się otworzyć.
 SFTP zapamiętuje klucz serwera przy pierwszym połączeniu i odmawia, gdy klucz się zmieni. Film zapamiętuje miejsce przerwania.
+
+## Dom: gniazdka, żarówki, czujniki
+
+Zakładka Dom pojawia się po pierwszym otwarciu: Aplikacje → Dom, klawisz „Dom” na pilocie w telefonie albo `http://tvhbox.local/dom`.
+
+Urządzenia, które się ogłaszają, wchodzą same do grupy „Nowe”. Pozostałe znajduje Urządzenia → Szukaj urządzeń. Menu (albo Info) na karcie otwiera szczegóły: tam wybiera się pokój, nazwę i ikonę.
+OK na karcie włącza i wyłącza, P+ i P- zmieniają jasność.
+
+| Urządzenia | Co jest potrzebne |
+|---|---|
+| Shelly, Tasmota, WLED, WiZ, TP-Link Kasa (starsze, bez konta Tapo) | nic; hasło ustawione w Shelly lub Tasmocie wpisuje się w szczegółach |
+| Yeelight | w aplikacji Yeelight włącz „Sterowanie w sieci LAN” |
+| Sonoff | w eWeLink włącz „Sterowanie LAN” przy urządzeniu; potrzebny jest jego klucz: `python3 klucze.py sonoff` |
+| Xiaomi (oczyszczacze, nawilżacze, żarówki, wentylatory…) | token: Urządzenia → Konto Xiaomi (kod QR) albo `python3 klucze.py xiaomi` |
+| Smart Life, Tuya Smart i marki, które korzystają z Tuya (Setti+, LSC i wiele innych) | klucz lokalny: Urządzenia → Konto Smart Life (kod użytkownika i kod QR) albo `python3 klucze.py tuya`. Aplikacje samych marek kluczy nie wydają: usuń urządzenie z takiej aplikacji i dodaj je do Smart Life albo Tuya Smart. Po każdym przeniesieniu klucz jest nowy |
+| Zigbee, ESPHome, stacje pogodowe 433 MHz (rtl_433) | serwer MQTT w domu: Urządzenia → MQTT, adres, użytkownik, hasło |
+| Wszystko, co jest w Home Assistant | Urządzenia → Home Assistant: adres i token długoterminowy (profil → Zabezpieczenia). Pomieszczenia przychodzą razem z urządzeniami |
+| Czujnik, który podaje pomiary w JSON (ESPEasy, sensor.community, własny układ) | Urządzenia → Czujnik z adresu |
+
+* **Logowanie kodem QR.** Xiaomi: kod otwiera na telefonie stronę Xiaomi, tam się logujesz i potwierdzasz; tvhbox nie widzi hasła. Smart Life albo Tuya Smart: kod użytkownika znajdziesz w aplikacji
+  (Ja → ⚙ → Konto i bezpieczeństwo), a kod QR skanujesz w niej przez + → Skanuj. Zgoda nosi nazwę „Home Assistant”, bo tvhbox korzysta z tego samego logowania; jego ustawienia czyta z GitHuba przy każdym logowaniu, a zgodę cofa po pobraniu kluczy.
+* **Na komputerze** to samo robi `klucze.py` z folderu `narzedzia` tej paczki, także dla eWeLink: loguje się na konto, wczytuje klucze do tvhbox i pokazuje, które urządzenia odpowiadają. Kluczy nie wypisuje.
+* **Plik z kluczami** (`klucze.py --plik`, tokeny Xiaomi jako tekst albo JSON, `devices.json` z tinytuya) wczytasz na `http://tvhbox.local/dom` → Klucze z pliku. Potem można go skasować.
+* Starsze urządzenia Tuya przyjmują tylko jedno połączenie. Gdy panel pokazuje „nie odpowiada”, zamknij aplikację w telefonie.
+* Klucze zostają w pamięci tvhbox (pendrive startowy albo SPI). Panel, strona www ani dziennik ich nie pokazują, a tvhbox nigdzie ich nie wysyła. Leżą tam zwykłym tekstem, jak hasła do źródeł.
+* Polecenia idą prosto do urządzenia w domowej sieci, więc działają też bez internetu. Wyjątek: za pierwszym razem opis nowego modelu Xiaomi jest pobierany z miot-spec.org.
+* **Brak połączenia** pokazuje godzinę i ostatni znany stan. Gdy urządzenie wróci, karta odżyje sama.
+* Temperatura z dowolnego czujnika może stać w pasku menu: szczegóły → Temperatura w pasku menu.
+* Co jest w sieci i jak się ogłasza, pokazuje `narzedzia/iot-skan.py` (tylko czyta, działa na komputerze z Pythonem).
+* Zamki są tylko do odczytu, a alarmów panel nie pokazuje.
+* **Dziecko** widzi Dom i aplikacje dopiero po zdjęciu kłódki. Gdy strona www ma hasło, bez logowania można przełączać, ale nie zmieniać nazw, pokoi i kluczy.
+* Wagi i termometry Bluetooth nie zadziałają, bo La Frite nie ma Bluetootha. Można je dodać przez Home Assistant albo ESPHome.
+
+## Aplikacje
+
+Strona Aplikacje pokazuje wbudowane (Dom, Pogoda) i dodane. Każda działa w osobnym, zamkniętym procesie i ma własny limit pamięci. Zanim dojdzie nowa, tvhbox wymienia, o co prosi: sieć domowa, nazwy serwerów, praca w tle.
+
+| Skąd | Jak |
+|---|---|
+| pendrive | plik `.js` w głównym folderze albo w `aplikacje`: Aplikacje → Dodaj aplikację |
+| FTP, SFTP, UPnP | OK na pliku `.js` na stronie Źródła |
+| adres | Aplikacje → Z adresu www |
+| komputer | `http://tvhbox.local/` → Aplikacje → Wybierz plik .js |
+
+* Dodane aplikacje zapisują się na stałe: na pendrivie startowym albo w osobnym miejscu w SPI (384 KB po spakowaniu). Instalacja z pendrive'a do SPI przenosi je razem z danymi.
+* **Kopia danych** aplikacji, np. kluczy i pokoi z Domu: Menu na aplikacji → „Zapisz dane na pendrivie (hasło)” albo „Kopia danych” na stronie www. Plik jest zaszyfrowany hasłem; bez niego nie da się go otworzyć.
+* Powrót do 0.11.1 lub starszej w SPI kasuje dodane aplikacje, bo zajmują miejsce, którego tamten plik potrzebował.
+* **Pogoda** pyta raz o miejscowość. Dane: [Open-Meteo.com](https://open-meteo.com/), licencja CC BY 4.0, do użytku niekomercyjnego bez klucza. Wychodzą tam tylko współrzędne miejscowości.
+
+## Ulubione i Kontynuuj
+
+* **Dodawanie:** strzałka w prawo na stacji, filmie, folderze albo serwisie → „Dodaj do ulubionych”. Szybciej: żółty przycisk. W czasie odtwarzania: menu odtwarzacza, a przy kanale telewizji menu kanału. W telefonie: gwiazdka.
+* **Zakładka z gwiazdką** ma półki: Kontynuuj, Radio i muzyka, Telewizja i transmisje, Filmy, Serwisy, katalogi i gry. Mieści 120 pozycji, a Kontynuuj 24 ostatnie.
+* **Kontynuuj** zbiera same filmy i nagrania z internetu, pendrive'ów i serwerów. Kanałów na żywo tam nie ma. Obejrzany do końca znika, a „Usuń z tej listy” wyrzuca wcześniej.
+* Obie listy przeżywają restart, a te z tvhbox w SPI także wyjęcie pendrive'a. Dziecko widzi tylko to, co samo dodało i co jest odblokowane.
+* Nie da się zapamiętać adresów podpisanych na kilka godzin (część serwisów). tvhbox pisze wtedy dlaczego; dodaj zamiast tego folder albo serwis.
 
 ## Głośniki i ekrany w domu (Google Cast)
 
@@ -606,8 +670,9 @@ Bez CEC wszystko da się obsłużyć pilotem na podczerwień, telefonem albo kla
 | Adres | Zawartość |
 |---|---|
 | 0x000000 | firmware startowy (producenta albo tvhbox), 2 MB |
-| 0x200000 | tvhbox: jądro, sterowniki, klient, menu, silnik stron HbbTV (14,2 z 14,4 mln bajtów) |
-| 0xFC0000 | 128 KB danych, do 60 KB na kopię: źródła, opisy serwisów, własne style, kłódki i skrót PIN-u, ostatnio otwierane, przypomnienia, miejsca przerwania filmów, zgody i ustawienia portali (dwie kopie na zmianę) |
+| 0x200000 | tvhbox: jądro, sterowniki, klient, menu, silnik stron i aplikacji (12,7 z 13,6 mln bajtów) |
+| 0xF00000 | dodane aplikacje, 768 KB (dwie kopie na zmianę; do 0.11.1 było tu zakończenie poprzedniego pola) |
+| 0xFC0000 | 128 KB danych, do 60 KB na kopię: źródła, opisy serwisów, własne style, kłódki i skrót PIN-u, ulubione, dane aplikacji, ostatnio otwierane, przypomnienia, miejsca przerwania filmów, zgody i ustawienia portali (dwie kopie na zmianę) |
 | 0xFE0000 | ustawienia |
 | 0xFF0000 | polecenie jednorazowego startu i licznik nieudanych startów |
 
@@ -616,10 +681,21 @@ Bez CEC wszystko da się obsłużyć pilotem na podczerwień, telefonem albo kla
 **Na prawdziwej La Frite (według Twoich dzienników):** start z SPI z firmware'em tvhbox, HDMI 1920x1080 i 1280x720, menu rysowane przez Mali-450, dekodowanie HEVC i H.264
 w układzie, także powrót obrazu po przerwanej pracy dekodera, dźwięk, TVHeadend z 232 kanałami, portale nadawców z zapisem ustawień, kanały TVP z internetu, transmisje i filmy bez DRM w TVP VOD, filmy z CDA, radio Emitel,
 pilot podczerwieni. Wolna pamięć przez półtorej godziny stała w miejscu, około 90 MB z 420. 0.6 (dziennik z 25.12): radio i serwisy z internetu, TVP VOD na żywo i CDA bez anteny. TVP GO nie podawało już adresów, a filmy z Archiwum stawały; obu rzeczy dotyczy 0.7.
-Wersji od 0.7 na płytce jeszcze nie było.
+0.12 (26.12): gniazdka Sonoff i oczyszczacz Xiaomi działają w panelu Dom. O pozostałych nowościach od 0.7 nie mam jeszcze wiadomości z płytki.
 
 **W emulatorach i na komputerze:**
 
+* Dom: 64 sprawdziany z udawanymi urządzeniami, które mówią tymi samymi protokołami co prawdziwe (`testy/test_dom.py`): Sonoff z szyfrowaniem i bez, oczyszczacz Xiaomi, Shelly i Tasmota także z hasłem, Yeelight, WLED, WiZ, Kasa,
+  Tuya 3.3, 3.4 i 3.5. Udawane urządzenia Tuya sprawdził osobno prawdziwy klient tinytuya. Żarówka Tuya, która milczy, dopóki panel nie zapyta. Klucze z plików, pokoje, złe klucze, zerwane połączenia, urządzenie wyłączone z prądu, restart,
+* serwery: 55 sprawdzianów (`testy/test_serwery.py`) z prawdziwym brokerem MQTT (mosquitto) i wymyślonymi zgłoszeniami w formacie Zigbee2MQTT, Home Assistant i rtl_433. Z prawdziwym Home Assistant 2026.2 i jego urządzeniami
+  pokazowymi panel pokazał pomieszczenia i sterował światłem, pompą ciepła, roletą i wentylatorem. Szablony z MQTT dają to samo co prawdziwa biblioteka Jinja (34 przypadki),
+* aplikacje: 48 sprawdzianów (`testy/test_aplikacje.py`), także z kontrolą błędów pamięci: dodawanie z pendrive'a i ze strony, zgody, nieskończona pętla, brak pamięci, kopia danych (odczytana też niezależną biblioteką), strona www z hasłem i bez.
+  Pogoda: 18 sprawdzianów na odpowiedziach w kształcie z dokumentacji Open-Meteo (`testy/test_pogoda.py`),
+* Ulubione i Kontynuuj: 45 sprawdzianów (`testy/test_ulubione.py`) z udawanymi serwisami, prawdziwym TVHeadend i trybem dziecka,
+* logowanie w panelu: 18 sprawdzianów samej aplikacji (`testy/test_konta.py`) i 18 na całym kliencie (`testy/test_konta_tv.py`) z udawanymi serwerami Xiaomi i Tuya, które sprawdzają podpisy zapytań. Kody z ekranu telewizora i ze strony odczytał niezależny dekoder. Na prawdziwym serwerze Xiaomi sprawdziłem tylko pierwszy krok, wydanie adresu do kodu QR (26.12), a logowania do Smart Life wcale,
+* `klucze.py`: pełny przebieg z udawanymi serwerami eWeLink, Xiaomi i Tuya, które szyfrują i podpisują tak jak prawdziwe. Logowanie eWeLink i Xiaomi zadziałało też u Ciebie na prawdziwych kontach, Smart Life jeszcze nie był próbowany,
+* aktualizacja z 0.12 w emulowanym SPI na jądrze ARM: klucze, pokoje i źródła zostają,
+* aktualizacja z 0.11.1 w emulowanym SPI na jądrze ARM (na pliku 0.12): źródła i ustawienia zostają, dodana aplikacja z danymi przeżywa odcięcie zasilania, uszkodzona kopia w SPI ustępuje starszej,
 * pierwsze uruchomienie, kraj i język, praca bez serwera, serwisy, opisy, półka ostatnio otwieranych, serwer czasu, kodowania napisów i strona www po polsku i po angielsku w prawdziwej przeglądarce (279 sprawdzianów, `testy/test_start.py`,
   te same także z kontrolą błędów pamięci). Serwer znikał i wracał w trakcie. Serwisy były przy tym udawane, a kształt ich odpowiedzi obejrzałem 25.12 w przeglądarce na prawdziwych stronach,
 * polskie serwisy: na prawdziwych stronach obejrzałem 25.12 odpowiedzi TVP, TVP Sport, odnowionych archiwów, Open FM (kategorie i stacje dodatkowe), RMF ON, Sejmu i polskiej półki Archiwum.
@@ -655,7 +731,7 @@ Wersji od 0.7 na płytce jeszcze nie było.
 * pełny start w QEMU z pamięcią płytki 512 MB: U-Boot, pendrive USB, skrypt, jądro, klient, etykieta i portal; instalacja z ekranu do emulowanego SPI
   i porównanie całych 16 MB z plikami; start z tego SPI, zapis ustawień i przypomnień, kasowanie licznika startów,
 * skrypt startowy i środowisko firmware'u w U-Boot sandbox: 44 sytuacji, w tym uszkodzony plik, przerwany zapis, zawieszona próba, trzy nieudane starty,
-* aktualizacja, instalacja, próba i przywracanie: 38 sprawdzianów (`testy/test_akt.py`), w tym przenoszenie danych i ustawień z pendrive'a do SPI, łączenie danych z tym, co tam było, śmieci w partycji danych,
+* aktualizacja, instalacja, próba i przywracanie: 43 sprawdziany (`testy/test_akt.py`), w tym przenoszenie danych i ustawień z pendrive'a do SPI, łączenie danych z tym, co tam było, śmieci w partycji danych,
   świeży pendrive przy ustawieniach w SPI, zmiany po wyjęciu i włożeniu pendrive'a, plik pełen ustawień,
 * przejście prosto z 0.5.1 w emulowanym SPI, na prawdziwych plikach obu wersji: aktualizacja z menu 0.5.1 i instalacja z pendrive'a 0.11.1. Ustawienia i źródła zostały, a pierwsze 2 MB były nietknięte,
 * zapora: prawdziwy ufw i prawdziwy serwer GNOME (Rygel) w osobnej sieci, przed regułą i po niej,
@@ -672,7 +748,7 @@ Wersji od 0.7 na płytce jeszcze nie było.
   Sprawdzone: start, cofnięcie na początek, powrót na żywo, skoki, pauza, sześć rodzajów list i koniec nadawania (`testy/nazywo.py`),
 * okładki z programu Emitela: API obejrzane w przeglądarce, a do prób odtworzone z wymyślonymi audycjami; nazwy 25 kanałów porównane z listą z Twojego serwera.
 
-**Nie sprawdzone, bo wymaga Twojej płytki, anteny albo polskiego internetu:** wersje od 0.7 na płytce; gra z prawdziwego komputera ze Steamem, jej opóźnienie i płynność na La Frite, prawdziwe pady; przesyłanie na prawdziwy głośnik Google, Chromecast albo telewizor; odbieranie z prawdziwego iPada, telefonu i Windows; odtwarzanie z serwisu TVP (działa tylko w Polsce, a ja sprawdzam spoza niej),
+**Nie sprawdzone, bo wymaga Twojej płytki, urządzeń, anteny albo polskiego internetu:** wersje od 0.7 na płytce; panel Dom z prawdziwymi urządzeniami, w tym z Twoimi gniazdkami Sonoff, żarówką i oczyszczaczem; prognoza prosto z Open-Meteo; o ile dłużej startuje jądro w nowym pakowaniu; gra z prawdziwego komputera ze Steamem, jej opóźnienie i płynność na La Frite, prawdziwe pady; przesyłanie na prawdziwy głośnik Google, Chromecast albo telewizor; odbieranie z prawdziwego iPada, telefonu i Windows; odtwarzanie z serwisu TVP (działa tylko w Polsce, a ja sprawdzam spoza niej),
 lista „Wszystkie stacje” w Open FM, Polskie Radio, Wolne Lektury i ARTE po polsku (te strony mnie nie wpuściły, opis powstał z kodu wtyczek Kodi i Enigma2 oraz ze źródeł Wolnych Lektur), prędkość Archiwum Internetu na Twoim łączu, podpowiedź kraju z języka telewizora (CEC), oglądanie od początku z prawdziwego serwera TVP (adres strumienia działa tylko w Polsce),
 zmiany w sterowniku dekodera (zastępowanie brakującej klatki) na prawdziwym układzie, szybkość dużych stron na La Frite (TVP VOD to ponad 3 MB skryptów i otwiera się u Ciebie przez 12–14 sekund),
 połączenia z Emitelem, Wikipedią, TVmaze i TMDB z samej La Frite, CEC z Twoim telewizorem (dziennik pokazuje przewód HDMI bez żyły CEC).
@@ -684,7 +760,7 @@ a `python3 tools/kraje.py de` doda nazwy krajów. Teksty, których jeszcze nie m
 
 ## Budowanie i testy
 
-`./zbuduj.sh` w paczce źródeł pobiera przypięte wersje i składa ten sam zestaw (Ubuntu 24.04, ok. 6 GB miejsca). Testy są w `testy/`.
+`./zbuduj.sh` w paczce źródeł pobiera przypięte wersje i składa ten sam zestaw (Ubuntu 24.04, ok. 6 GB miejsca). Testy są w `testy/`. Opis własnych aplikacji jest w `APLIKACJE.md`.
 Własne łatki: `kernel/amvdec-hevc-brak-klatki.patch` (sterownik dekodera), `tools/ffmpeg-hevc.patch`, `hb/quickjs-pamiec.patch` i `gry/ihslib.patch` (sprawdzanie danych z sieci, blokady, opóźnienie, ustawienia obrazu).
 Firmware startowy to U-Boot ze źródeł Libre Computer spakowany narzędziem i plikami producenta, tak jak oryginalny.
 
@@ -698,6 +774,10 @@ W paczce nie ma żadnych okładek, adresów strumieni ani plików z aplikacji na
 Kraje, języki i strefy czasowe: Unicode CLDR (Unicode License) i baza stref IANA (domena publiczna).
 
 AirPlay i DLNA: własna implementacja według nieoficjalnego opisu AirPlay, źródeł shairport-sync i specyfikacji UPnP. Klucz odbiornika AirPlay, znany od 2011 r. i obecny we wszystkich wolnych odbiornikach, skrypt budowania wyjmuje ze źródeł shairport-sync. AirPlay, iPad i iPhone to znaki Apple Inc.
+
+Dom: własna implementacja według dokumentacji producentów (Shelly, Tasmota, Yeelight, WLED, Home Assistant, Zigbee2MQTT) i opisów protokołów z projektów SonoffLAN, python-miio, python-kasa i tinytuya; ich kodu tu nie ma. Opisy modeli Xiaomi podaje miot-spec.org. Nazwy marek należą do ich właścicieli, a żaden z producentów nie sprawdzał tego programu.
+
+Pogoda: dane [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0).
 
 Google Cast: własna implementacja według dokumentacji Google i źródeł openscreen (Chromium, BSD); kodu z nich tu nie ma. Google Cast, Chromecast i Google Home to znaki Google LLC.
 
