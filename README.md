@@ -1,4 +1,4 @@
-# tvhbox 0.12.2 dla La Frite (AML-S805X-AC, 512 MB i 1 GB)
+# tvhbox 0.13 dla La Frite (AML-S805X-AC, 512 MB i 1 GB)
 
 Klient TVHeadend, który startuje z pendrive'a albo z kości SPI NOR i cały działa z pamięci RAM: telewizja, program TV, nagrania, radio, filmy i serwisy z internetu, ulubione,
 panel urządzeń w domu, pogoda i własne aplikacje, gry z komputera, pilot w telefonie. Serwer TVHeadend nie jest konieczny. Jądro mainline z łatkami LibreELEC 13, obraz przez DRM/KMS, dekodowanie MPEG-2, H.264 i HEVC w układzie,
@@ -6,6 +6,21 @@ menu na bibliotekach EFL rysowane przez Mali-450. Steruje się pilotem na podcze
 
 **Zanim zaczniesz.** Od 0.3 każda wersja jest sprawdzana u mnie tylko w emulatorach i na komputerze (co dokładnie, jest na końcu), a dopiero u Ciebie na prawdziwej La Frite.
 Dlatego nową wersję wypróbuj najpierw z pendrive'a, a do SPI wgrywaj ją dopiero wtedy, gdy wszystko działa.
+
+## Co nowego w 0.13
+
+* **Sklepik** (ikona koszyka w menu, `http://tvhbox.local/sklepik`). Dodatki pod jednym adresem: projekt na GitHubie, serwer www, FTP albo pendrive. Po dodaniu sklepiku tvhbox pobiera każdy dodatek i sprawdza,
+  czy plik się zgadza i czy pasuje do tej wersji. Przy każdym widać, co dostaje z tvhbox i co do niego oddaje.
+* **Dodatki wymieniają dane z tvhbox.** Czytają kanały, program, nagrania, przypomnienia i to, co gra. Dostają zdarzenia, np. początek i koniec oglądania. Oddają program TV dla kanału, który go nie ma, własne stacje z okładkami
+  zmienianymi w trakcie (np. DAB+), okienka na telewizorze, przypomnienia, nagrania i pliki dla innych programów, np. kalendarz.
+* **Strona dla dewelopera** (`http://tvhbox.local/deweloper`). Dodatek uruchamia się na próbę, bez instalowania. Widać dziennik, wszystko, co dostał i oddał, oraz błędy z wierszem kodu i podpowiedzią.
+* **Próbnik**, dodatek testowy w Sklepiku, używa wszystkich wejść i wyjść naraz.
+* „Dom” i „Pogoda” są bez zmian.
+
+## Co nowego w 0.12.3
+
+* **Menu u góry się nie zasłania.** Gdy nazwy zakładek się nie mieszczą, są same ikony, a podpis ma wybrana. Nazwa głośnika, na którym gra muzyka, i pogoda zajmują tylko wolne miejsce.
+  Same ikony na stałe: Ustawienia → Wygląd → Menu u góry.
 
 ## Co nowego w 0.12.2
 
@@ -48,7 +63,7 @@ aktualizacja przez przeglądarkę, start z SPI bez pendrive'a.
 
 ## Zalecana kolejność
 
-1. **Pendrive.** Wgraj obraz `tvhbox-lafrite-0.12.2.img.gz` (Etcher, Raspberry Pi Imager; kasuje zawartość pendrive'a) albo skopiuj pięć plików
+1. **Pendrive.** Wgraj obraz `tvhbox-lafrite-0.13.img.gz` (Etcher, Raspberry Pi Imager; kasuje zawartość pendrive'a) albo skopiuj pięć plików
    z folderu `pendrive/` na partycję FAT32. Z wersji 0.2.x wystarczy podmienić i dodać `boot.scr`, `tvhbox.bin`, `tvhbox-fw.bin`
    i `tvhbox-uboot.bin`, a swój `tvhbox.txt` zostawić (z `etap=1`).
 2. **Start z pendrive'a** (`etap=1`). SPI zostaje bez zmian. Sprawdź obraz, dźwięk, menu i sieć.
@@ -320,6 +335,21 @@ Strona Aplikacje pokazuje wbudowane (Dom, Pogoda) i dodane. Każda działa w oso
 * **Kopia danych** aplikacji, np. kluczy i pokoi z Domu: Menu na aplikacji → „Zapisz dane na pendrivie (hasło)” albo „Kopia danych” na stronie www. Plik jest zaszyfrowany hasłem; bez niego nie da się go otworzyć.
 * Powrót do 0.11.1 lub starszej w SPI kasuje dodane aplikacje, bo zajmują miejsce, którego tamten plik potrzebował.
 * **Pogoda** pyta raz o miejscowość. Dane: [Open-Meteo.com](https://open-meteo.com/), licencja CC BY 4.0, do użytku niekomercyjnego bez klucza. Wychodzą tam tylko współrzędne miejscowości.
+
+## Sklepik i dodatki
+
+Dodatek to aplikacja, która wymienia dane z tvhbox. Instaluje się go i usuwa na stronie Sklepik, a otwiera na stronie Aplikacje.
+
+* **Instalacja:** Sklepik → dodatek → Zainstaluj. Najpierw widać, o co prosi: co przeczyta, co zmieni i z czym się połączy.
+* **Własny lub cudzy sklepik:** Sklepik → Dodaj sklepik. Adres najwygodniej wkleić na `http://tvhbox.local/sklepik`; dla GitHuba wystarczy strona projektu. Sklepiku z pendrive'a szukaj w tym samym oknie. Mieści się ich 11 oprócz wbudowanego.
+* **Sprawdzanie:** dodatek z inną sumą kontrolną niż w spisie, z błędem w opisie albo dla nowszej wersji tvhbox zostaje na liście z podanym powodem, ale nie da się go zainstalować. tvhbox nie ocenia, czy kod jest uczciwy:
+  sprawdza tylko, czy pasuje, i pilnuje, żeby dodatek nie robił więcej, niż mu pozwolono. Instaluj więc z miejsc, którym ufasz.
+* **Aktualizacje:** nowsza wersja w sklepiku pojawia się w dziale „Do aktualizacji”. Nic nie aktualizuje się samo.
+* **Stacje z dodatków** są w Telewizja → Radio i w Telewizja → Źródła. Program dopisany przez dodatek widać tylko tam, gdzie serwer nie ma własnego.
+* **Kalendarz i inne pliki** dodatku są pod `http://tvhbox.local/apl/<nazwa>/`, bez hasła i tylko w domowej sieci. Kalendarz Próbnika: `http://tvhbox.local/apl/probnik/tvhbox.ics`.
+* **Radio DAB+:** `narzedzia/dab.js` dodaje stacje z odbiornika SDR. Sygnał dekoduje program `welle-cli` na komputerze, także przez `rtl_tcp`. Wczytaj plik na stronie dla dewelopera albo na `http://tvhbox.local/#aplikacje`.
+  Sprawdziłem go z udawanym `welle-cli`, nie z prawdziwym odbiornikiem.
+* Jak napisać własny dodatek i sklepik: `APLIKACJE.md`.
 
 ## Ulubione i Kontynuuj
 
@@ -670,7 +700,7 @@ Bez CEC wszystko da się obsłużyć pilotem na podczerwień, telefonem albo kla
 | Adres | Zawartość |
 |---|---|
 | 0x000000 | firmware startowy (producenta albo tvhbox), 2 MB |
-| 0x200000 | tvhbox: jądro, sterowniki, klient, menu, silnik stron i aplikacji (12,7 z 13,6 mln bajtów) |
+| 0x200000 | tvhbox: jądro, sterowniki, klient, menu, silnik stron i aplikacji (12,8 z 13,6 mln bajtów) |
 | 0xF00000 | dodane aplikacje, 768 KB (dwie kopie na zmianę; do 0.11.1 było tu zakończenie poprzedniego pola) |
 | 0xFC0000 | 128 KB danych, do 60 KB na kopię: źródła, opisy serwisów, własne style, kłódki i skrót PIN-u, ulubione, dane aplikacji, ostatnio otwierane, przypomnienia, miejsca przerwania filmów, zgody i ustawienia portali (dwie kopie na zmianę) |
 | 0xFE0000 | ustawienia |
@@ -691,10 +721,13 @@ pilot podczerwieni. Wolna pamięć przez półtorej godziny stała w miejscu, ok
   pokazowymi panel pokazał pomieszczenia i sterował światłem, pompą ciepła, roletą i wentylatorem. Szablony z MQTT dają to samo co prawdziwa biblioteka Jinja (34 przypadki),
 * aplikacje: 48 sprawdzianów (`testy/test_aplikacje.py`), także z kontrolą błędów pamięci: dodawanie z pendrive'a i ze strony, zgody, nieskończona pętla, brak pamięci, kopia danych (odczytana też niezależną biblioteką), strona www z hasłem i bez.
   Pogoda: 18 sprawdzianów na odpowiedziach w kształcie z dokumentacji Open-Meteo (`testy/test_pogoda.py`),
+* dodatki i Sklepik: 199 sprawdzianów (`testy/test_wymiana.py`), także z kontrolą błędów pamięci, z prawdziwym TVHeadend i udawanym tunerem: każde wejście, wyjście i zdarzenie, złe dane, brak zgody, własne stacje i strumienie,
+  okienka, pliki i wywołania z hasłem i bez, tryb dziecka. Sklepik z serwera www i z pendrive'a: dodatki zgodne, dla nowszej wersji, uszkodzone, podmienione i brakujące, aktualizacja i usuwanie pilotem. Próba dodatku z pętlą bez końca i z brakiem pamięci.
+  Strony Sklepik i „Dla dewelopera” w prawdziwej przeglądarce, po polsku i po angielsku. Sklepik na GitHubie sprawdzony tylko co do adresów, bo żadnego jeszcze nie ma,
 * Ulubione i Kontynuuj: 45 sprawdzianów (`testy/test_ulubione.py`) z udawanymi serwisami, prawdziwym TVHeadend i trybem dziecka,
 * logowanie w panelu: 18 sprawdzianów samej aplikacji (`testy/test_konta.py`) i 18 na całym kliencie (`testy/test_konta_tv.py`) z udawanymi serwerami Xiaomi i Tuya, które sprawdzają podpisy zapytań. Kody z ekranu telewizora i ze strony odczytał niezależny dekoder. Na prawdziwym serwerze Xiaomi sprawdziłem tylko pierwszy krok, wydanie adresu do kodu QR (26.12), a logowania do Smart Life wcale,
 * `klucze.py`: pełny przebieg z udawanymi serwerami eWeLink, Xiaomi i Tuya, które szyfrują i podpisują tak jak prawdziwe. Logowanie eWeLink i Xiaomi zadziałało też u Ciebie na prawdziwych kontach, Smart Life jeszcze nie był próbowany,
-* aktualizacja z 0.12 w emulowanym SPI na jądrze ARM: klucze, pokoje i źródła zostają,
+* aktualizacja z 0.12.3 w emulowanym SPI na jądrze ARM: klucze, pokoje i źródła zostają, a Próbnik zainstalowany ze Sklepiku działa także po restarcie,
 * aktualizacja z 0.11.1 w emulowanym SPI na jądrze ARM (na pliku 0.12): źródła i ustawienia zostają, dodana aplikacja z danymi przeżywa odcięcie zasilania, uszkodzona kopia w SPI ustępuje starszej,
 * pierwsze uruchomienie, kraj i język, praca bez serwera, serwisy, opisy, półka ostatnio otwieranych, serwer czasu, kodowania napisów i strona www po polsku i po angielsku w prawdziwej przeglądarce (279 sprawdzianów, `testy/test_start.py`,
   te same także z kontrolą błędów pamięci). Serwer znikał i wracał w trakcie. Serwisy były przy tym udawane, a kształt ich odpowiedzi obejrzałem 25.12 w przeglądarce na prawdziwych stronach,
@@ -703,7 +736,7 @@ pilot podczerwieni. Wolna pamięć przez półtorej godziny stała w miejscu, ok
 * filmy z daleka: udawany serwer, który daje jednemu połączeniu 330 albo 700 kB/s, wpuszcza tylko jedno albo dwa i zrywa co czwartą odpowiedź. Film 5 Mb/s przy 330 kB/s na połączenie otwiera się w 2 sekundy i gra bez przerw,
 * opieka rodzicielska i hasło: 134 sprawdziany (`testy/test_opieka.py`), także z kontrolą błędów pamięci. Prawdziwy TVHeadend z 14 kanałami: każda droga do zablokowanego kanału (lista, numer, P+ i P-, program, szukanie, telefon,
   nagrania, kłódka na grupie, zmiana w trakcie oglądania), serwisy i foldery, zgadywanie PIN-u i hasła, restart w czasie przerwy, kod ratunkowy, pendrive z plikiem, wszystkie strony i polecenia www bez logowania, a całość także w prawdziwej przeglądarce,
-* przesyłanie: 195 sprawdzianów (`testy/test_cast.py`), także z kontrolą błędów pamięci. Udawany głośnik i udawany telewizor Google Cast rozmawiają tym samym protokołem (według dokumentacji Google i źródeł openscreen), a odebrany obraz i dźwięk rozkodowuje FFmpeg:
+* przesyłanie: 188 sprawdzianów (`testy/test_cast.py`), także z kontrolą błędów pamięci. Udawany głośnik i udawany telewizor Google Cast rozmawiają tym samym protokołem (według dokumentacji Google i źródeł openscreen), a odebrany obraz i dźwięk rozkodowuje FFmpeg:
   radio wprost i przez tvhbox, MP4, MKV, HLS, kanały HEVC z E-AC-3 i H.264 z przeplotem z prawdziwego TVHeadend, nagranie, przewijanie, przeniesienie filmu, dźwięk telewizora (różnica względem obrazu 2–6 ms), 5 % gubionych pakietów,
   zerwane połączenie, głośnik wyłączony z prądu, głośnik zajęty przez kogoś innego, wyszukiwanie w sieci i dodawanie po adresie, tryb dziecka, obie strony w prawdziwej przeglądarce,
 * odbieranie: 115 sprawdzianów (`testy/test_odbior.py`), także z kontrolą błędów pamięci. Udawany iPad (szyfrowany dźwięk ALAC, 8 % gubionych pakietów i pomieszana kolejność, filmy, zdjęcia) oraz prawdziwe biblioteki innych programów:
