@@ -1,4 +1,4 @@
-# tvhbox 0.13 dla La Frite (AML-S805X-AC, 512 MB i 1 GB)
+# tvhbox 0.14 dla La Frite (AML-S805X-AC, 512 MB i 1 GB)
 
 Klient TVHeadend, który startuje z pendrive'a albo z kości SPI NOR i cały działa z pamięci RAM: telewizja, program TV, nagrania, radio, filmy i serwisy z internetu, ulubione,
 panel urządzeń w domu, pogoda i własne aplikacje, gry z komputera, pilot w telefonie. Serwer TVHeadend nie jest konieczny. Jądro mainline z łatkami LibreELEC 13, obraz przez DRM/KMS, dekodowanie MPEG-2, H.264 i HEVC w układzie,
@@ -6,6 +6,14 @@ menu na bibliotekach EFL rysowane przez Mali-450. Steruje się pilotem na podcze
 
 **Zanim zaczniesz.** Od 0.3 każda wersja jest sprawdzana u mnie tylko w emulatorach i na komputerze (co dokładnie, jest na końcu), a dopiero u Ciebie na prawdziwej La Frite.
 Dlatego nową wersję wypróbuj najpierw z pendrive'a, a do SPI wgrywaj ją dopiero wtedy, gdy wszystko działa.
+
+## Co nowego w 0.14
+
+* **Napisy z mowy**, dodatek w Sklepiku. Robi napisy z tego, co ktoś mówi w programie, tłumaczy je, domyślnie na polski, i może je czytać na głos na przyciszonym oryginale. Mowę rozpoznaje telefon z Androidem albo komputer
+  w domu, bez internetu. Obraz idzie wtedy kilka sekund później, żeby napisy zdążyły.
+* **Aplikacja na telefon** `tvhbox-napisy.apk` (osobny plik, Android 7 albo nowszy) pracuje w tle, także przy zgaszonym ekranie. Lektora może puścić na telewizorze albo tylko w telefonie, np. w słuchawkach.
+* **Czytanie napisów na głos.** Gdy kanał albo film ma napisy zapisane jako tekst, ten sam dodatek tłumaczy je i czyta bez rozpoznawania mowy.
+* **Dodatki dostają dźwięk programu i napisy kanału**, a oddają własne napisy i głos. Każdy program w domu, który mówi po HTTP, może więc zastąpić mój: opis jest w `APLIKACJE.md`, część „Dźwięk programu i napisy z powrotem”.
 
 ## Co nowego w 0.13
 
@@ -63,7 +71,7 @@ aktualizacja przez przeglądarkę, start z SPI bez pendrive'a.
 
 ## Zalecana kolejność
 
-1. **Pendrive.** Wgraj obraz `tvhbox-lafrite-0.13.img.gz` (Etcher, Raspberry Pi Imager; kasuje zawartość pendrive'a) albo skopiuj pięć plików
+1. **Pendrive.** Wgraj obraz `tvhbox-lafrite-0.14.img.gz` (Etcher, Raspberry Pi Imager; kasuje zawartość pendrive'a) albo skopiuj pięć plików
    z folderu `pendrive/` na partycję FAT32. Z wersji 0.2.x wystarczy podmienić i dodać `boot.scr`, `tvhbox.bin`, `tvhbox-fw.bin`
    i `tvhbox-uboot.bin`, a swój `tvhbox.txt` zostawić (z `etap=1`).
 2. **Start z pendrive'a** (`etap=1`). SPI zostaje bez zmian. Sprawdź obraz, dźwięk, menu i sieć.
@@ -350,6 +358,49 @@ Dodatek to aplikacja, która wymienia dane z tvhbox. Instaluje się go i usuwa n
 * **Radio DAB+:** `narzedzia/dab.js` dodaje stacje z odbiornika SDR. Sygnał dekoduje program `welle-cli` na komputerze, także przez `rtl_tcp`. Wczytaj plik na stronie dla dewelopera albo na `http://tvhbox.local/#aplikacje`.
   Sprawdziłem go z udawanym `welle-cli`, nie z prawdziwym odbiornikiem.
 * Jak napisać własny dodatek i sklepik: `APLIKACJE.md`.
+
+## Napisy z mowy i lektor
+
+La Frite sama tego nie policzy. Robi to telefon z Androidem albo komputer w domu, włączony w czasie oglądania. Wystarczy jedno z nich.
+
+Najpierw na telewizorze: Sklepik → Napisy z mowy → Zainstaluj.
+
+**Telefon** (Android 7 albo nowszy)
+
+1. Skopiuj do niego `tvhbox-napisy.apk` (osobny plik obok tej paczki) i otwórz. Android zapyta, czy wolno instalować z tego źródła, a Play Protect może ostrzec, że nie zna autora. Działa też `adb install tvhbox-napisy.apk`.
+2. Otwórz aplikację i naciśnij „Uruchom”. Sama znajdzie tvhbox. Za pierwszym razem pobierze 126 MB modeli, a potem 28 MB na każdy nowy język programu.
+3. Naciśnij „Nie usypiaj tej aplikacji”. Bez tego Android może ją zatrzymać przy zgaszonym ekranie.
+4. Lektor mówi głosami, które telefon ma u siebie. Gdy nie ma polskiego, doinstaluj go: przycisk „Głosy lektora w telefonie”.
+
+Gdy przez 2 godziny nic nie gra, aplikacja się wyłącza, żeby nie zużywać baterii. Wtedy wystarczy „Uruchom” albo ten sam przycisk na stronie `http://tvhbox.local/apl/napisy/` (prowadzi do niej kod QR: Aplikacje → Napisy z mowy → Kto rozpoznaje).
+
+**Komputer** (sprawdzone na Linuksie z Pythonem 3.13)
+
+```
+curl -O http://tvhbox.local/apl/napisy/napisy.py
+python3 napisy.py
+```
+
+Ten sam plik jest w paczce: `narzedzia/napisy.py`. Gdy nazwa `tvhbox.local` nie działa, podaj adres: `python3 napisy.py 192.168.1.20`. Za pierwszym razem program pyta, czy zainstalować biblioteki
+we własnym folderze (`~/.local/share/tvhbox-napisy`, 250 MB), i pobiera modele.
+
+| Ustawienie na telewizorze | Co robi |
+|---|---|
+| Na jaki język | domyślnie język menu; ten sam co w programie daje napisy bez tłumaczenia, np. dla niedosłyszących |
+| Lektor | czyta przetłumaczone napisy; oryginał cichnie do 25%, głos i tło można zmienić |
+| Opóźnienie obrazu | dobiera się samo, na początek 7 s; przy „bez opóźnienia” napis rośnie w trakcie mówienia i zjawia się po 1–4 s |
+| Skąd tekst | napisy kanału zapisane jako tekst, a gdy ich nie ma: mowa. Napisów, które kanał nadaje jako obrazki (zwykłe DVB), dodatek nie przeczyta |
+| Dokładność | szybka: 10 języków, 98 MB do pobrania; dokładna: 25 języków, 466 MB. Na komputerze zajmują razem z tłumaczeniem i głosem 0,8 i 1,3 GB pamięci. Bez wyboru komputer decyduje sam, a telefon bierze szybką |
+
+* **Która dokładność:** w moich próbach dokładna myliła 1–6% słów, a szybka 3–10%, przy głośnym szumie 16%. Na telefonie z 8 GB pamięci albo na komputerze warto włączyć dokładną.
+* **Języki:** szybka zna polski, niemiecki, angielski, francuski, hiszpański, włoski, chorwacki, białoruski, rosyjski i ukraiński. Dokładna zna wszystkie duże języki Unii, rosyjski i ukraiński, ale nie białoruski. Języka programu nie trzeba podawać.
+* **Prywatność:** dźwięk nie wychodzi z domu. Do internetu oba programy sięgają tylko po modele (GitHub, npm, a komputer przy rzadszych językach także serwer Mozilli) i biblioteki (PyPI). Zbieranie danych o użyciu, które ma jedna z bibliotek (ONNX Runtime), jest wyłączone.
+* **Pamięć:** modele wczytują się zaraz po połączeniu. Gdy przez 10 minut nic nie gra, oba programy oddają pamięć.
+* **Próba na komputerze bez telewizora:** `python3 napisy.py --plik film.mp4 --na pl --glos` wypisuje napisy i zapisuje głos lektora obok filmu. Potrzebny jest `ffmpeg`.
+* **Uruchamianie na komputerze po zalogowaniu:** `python3 napisy.py --autostart`, a `--bez-autostartu` to cofa. Wszystko usuwa skasowanie folderu `~/.local/share/tvhbox-napisy`.
+* Przy grach z komputera i w portalach nadawców napisów z mowy nie ma.
+* **Z czego to jest zrobione:** rozpoznawanie sherpa-onnx z modelami NVIDIA (FastConformer, Parakeet TDT v3), tłumaczenie modelami z Firefoksa (fxtranslate), głos Piper na komputerze, a w telefonie jego własny. Tłumaczenie z niemieckiego na polski
+  idzie przez angielski, więc zdarzają się potknięcia.
 
 ## Ulubione i Kontynuuj
 
@@ -721,12 +772,18 @@ pilot podczerwieni. Wolna pamięć przez półtorej godziny stała w miejscu, ok
   pokazowymi panel pokazał pomieszczenia i sterował światłem, pompą ciepła, roletą i wentylatorem. Szablony z MQTT dają to samo co prawdziwa biblioteka Jinja (34 przypadki),
 * aplikacje: 48 sprawdzianów (`testy/test_aplikacje.py`), także z kontrolą błędów pamięci: dodawanie z pendrive'a i ze strony, zgody, nieskończona pętla, brak pamięci, kopia danych (odczytana też niezależną biblioteką), strona www z hasłem i bez.
   Pogoda: 18 sprawdzianów na odpowiedziach w kształcie z dokumentacji Open-Meteo (`testy/test_pogoda.py`),
-* dodatki i Sklepik: 199 sprawdzianów (`testy/test_wymiana.py`), także z kontrolą błędów pamięci, z prawdziwym TVHeadend i udawanym tunerem: każde wejście, wyjście i zdarzenie, złe dane, brak zgody, własne stacje i strumienie,
+* dodatki i Sklepik: 201 sprawdzianów (`testy/test_wymiana.py`), także z kontrolą błędów pamięci, z prawdziwym TVHeadend i udawanym tunerem: każde wejście, wyjście i zdarzenie, złe dane, brak zgody, własne stacje i strumienie,
   okienka, pliki i wywołania z hasłem i bez, tryb dziecka. Sklepik z serwera www i z pendrive'a: dodatki zgodne, dla nowszej wersji, uszkodzone, podmienione i brakujące, aktualizacja i usuwanie pilotem. Próba dodatku z pętlą bez końca i z brakiem pamięci.
   Strony Sklepik i „Dla dewelopera” w prawdziwej przeglądarce, po polsku i po angielsku. Sklepik na GitHubie sprawdzony tylko co do adresów, bo żadnego jeszcze nie ma,
+* napisy z mowy po stronie tvhbox: 135 sprawdzianów (`testy/test_mowa.py`), także z kontrolą błędów pamięci: dźwięk zgodny z filmem w AAC, AC-3, MP2 i MP3, napis i lektor na swoim miejscu, opóźnienie obrazu, zmiana kanału z prawdziwym TVHeadend, napisy SRT, ASS i MP4, uprawnienia,
+* napisy z mowy w całości: 40 sprawdzianów (`testy/test_napisy.py`) z prawdziwym programem i modelami. Niemieckie wiadomości nadawane na żywo dostawały polskie napisy w chwili, gdy ktoś to mówił (różnica do 0,3 s), a lektora było wyraźnie słychać. Mowa pochodziła z syntezatora, z dodanym szumem:
+  model dokładny mylił 1–6% słów, szybki 3–10%, a przy głośnym szumie 16% (niemiecki, polski, angielski i francuski). Prawdziwej telewizji, z muzyką i kilkoma osobami naraz, nie próbowałem i tam błędów będzie więcej,
+* aplikacja na telefon: 27 sprawdzianów (`testy/test_telefon.py`) jej rdzenia na komputerze, w zwykłej Javie, z prawdziwym tvhbox, modelami i tłumaczeniem: napisy, lektor na telewizorze i w telefonie, napisy filmu, telefon obok komputera,
+  restart tvhbox. Strona, która w telefonie tłumaczy, zadziałała w Chrome, a biblioteki dla ARM mają wszystkie funkcje, których aplikacja używa. **Na telefonie z Androidem jej nie uruchomiłem, bo tu go nie mam**: ekranu, pracy w tle, głosów i zużycia baterii nie sprawdziłem,
 * Ulubione i Kontynuuj: 45 sprawdzianów (`testy/test_ulubione.py`) z udawanymi serwisami, prawdziwym TVHeadend i trybem dziecka,
 * logowanie w panelu: 18 sprawdzianów samej aplikacji (`testy/test_konta.py`) i 18 na całym kliencie (`testy/test_konta_tv.py`) z udawanymi serwerami Xiaomi i Tuya, które sprawdzają podpisy zapytań. Kody z ekranu telewizora i ze strony odczytał niezależny dekoder. Na prawdziwym serwerze Xiaomi sprawdziłem tylko pierwszy krok, wydanie adresu do kodu QR (26.12), a logowania do Smart Life wcale,
 * `klucze.py`: pełny przebieg z udawanymi serwerami eWeLink, Xiaomi i Tuya, które szyfrują i podpisują tak jak prawdziwe. Logowanie eWeLink i Xiaomi zadziałało też u Ciebie na prawdziwych kontach, Smart Life jeszcze nie był próbowany,
+* aktualizacja z 0.13 w emulowanym SPI na jądrze ARM: klucze, pokoje, źródła i zainstalowany dodatek zostają, Sklepik proponuje nowszego Próbnika. Na tym samym jądrze niemiecki film był tłumaczony na polski od pierwszego zdania, a robił to program pobrany wprost ze strony dodatku,
 * aktualizacja z 0.12.3 w emulowanym SPI na jądrze ARM: klucze, pokoje i źródła zostają, a Próbnik zainstalowany ze Sklepiku działa także po restarcie,
 * aktualizacja z 0.11.1 w emulowanym SPI na jądrze ARM (na pliku 0.12): źródła i ustawienia zostają, dodana aplikacja z danymi przeżywa odcięcie zasilania, uszkodzona kopia w SPI ustępuje starszej,
 * pierwsze uruchomienie, kraj i język, praca bez serwera, serwisy, opisy, półka ostatnio otwieranych, serwer czasu, kodowania napisów i strona www po polsku i po angielsku w prawdziwej przeglądarce (279 sprawdzianów, `testy/test_start.py`,
@@ -794,6 +851,7 @@ a `python3 tools/kraje.py de` doda nazwy krajów. Teksty, których jeszcze nie m
 ## Budowanie i testy
 
 `./zbuduj.sh` w paczce źródeł pobiera przypięte wersje i składa ten sam zestaw (Ubuntu 24.04, ok. 6 GB miejsca). Testy są w `testy/`. Opis własnych aplikacji jest w `APLIKACJE.md`.
+Aplikację na telefon składa `telefon/zbuduj-apk.sh`, bez Android Studio. Będzie podpisana Twoim kluczem, więc przed instalacją odinstaluj moją.
 Własne łatki: `kernel/amvdec-hevc-brak-klatki.patch` (sterownik dekodera), `tools/ffmpeg-hevc.patch`, `hb/quickjs-pamiec.patch` i `gry/ihslib.patch` (sprawdzanie danych z sieci, blokady, opóźnienie, ustawienia obrazu).
 Firmware startowy to U-Boot ze źródeł Libre Computer spakowany narzędziem i plikami producenta, tak jak oryginalny.
 
